@@ -8,3 +8,12 @@ $body-bg: #121826;
 $body-color: #e3e8f2;
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $footer-bg: #121826;
+
+/*-- scss:rules --*/
+// Category chips: raise contrast on the dark background (WCAG AA).
+.listing-category,
+.quarto-listing-category .category,
+.quarto-category {
+  color: #d5deef !important;
+  border-color: #8a99b8 !important;
+}

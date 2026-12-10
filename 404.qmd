@@ -1,5 +1,6 @@
 ---
 title: "Page not found"
+description: "This page does not exist on Dineshkumar M's site."
 ---
 
 That page doesn't exist. Go to the [home page](/) or the [blog](/blog.html).
