@@ -1,0 +1,33 @@
+---
+title: "Project title"
+description: "One sentence: the question and the main method."
+date: 2027-01-15
+categories: [Survival analysis, R]
+featured: true              # true = shown in "Featured projects" on the home page
+# image: thumbnail.png      # optional card image, kept in this folder
+# image-alt: "Describe what the image shows"
+draft: true                 # change to false (or delete) when ready to publish
+---
+
+<!-- Use only public or synthetic data. No patient or employer data. -->
+
+## Problem
+
+What question does this answer, and why does it matter?
+
+## Data
+
+Source (with link), licence, size, and the key variables. Say if it is synthetic.
+
+## Method
+
+Cohort definition, model(s) and why they fit the question.
+
+## Result
+
+The main finding, with its estimate and uncertainty. Add a figure or table
+(with alt text).
+
+## Code
+
+[Source on GitHub](https://github.com/dinesh-stat/REPO)

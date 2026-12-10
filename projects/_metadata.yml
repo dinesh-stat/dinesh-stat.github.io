@@ -1,0 +1,9 @@
+# Settings shared by every project in projects/
+author: "Dineshkumar M"
+toc: true
+title-block-banner: false
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false

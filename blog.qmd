@@ -1,0 +1,18 @@
+---
+title: "Blog"
+description: "Posts by Dineshkumar M on statistics, survival analysis, causal inference and R."
+listing:
+  contents:
+    - "posts/*/index.qmd"
+    - external-posts.yml
+  sort: "date desc"
+  type: default
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  date-format: "D MMM YYYY"
+  fields: [date, title, description, categories]
+  feed: true
+page-layout: full
+title-block-banner: false
+---

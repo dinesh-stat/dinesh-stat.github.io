@@ -1,0 +1,127 @@
+---
+title-prefix: ""
+pagetitle: "Dineshkumar M | RWE Data Scientist"
+description: "Dineshkumar M is a Data Scientist in real-world evidence (RWE), statistical programmer and statistician in Chennai, India. Survival analysis, cohort construction and reproducible R workflows."
+page-layout: full
+title-block-banner: false
+listing:
+  - id: latest-posts
+    contents:
+      - "posts/*/index.qmd"
+      - external-posts.yml
+    sort: "date desc"
+    type: default
+    max-items: 3
+    fields: [date, title, description, categories]
+    date-format: "D MMM YYYY"
+    categories: false
+    sort-ui: false
+    filter-ui: false
+    image-placeholder: assets/social-card.png
+  # Uncomment once projects/ holds at least one project, and uncomment
+  # the "Featured projects" section in the page body below.
+  # - id: featured-projects
+  #   contents: "projects/*/index.qmd"
+  #   type: grid
+  #   max-items: 3
+  #   include:
+  #     featured: true
+  #   fields: [title, description, categories]
+---
+
+::: {.hero}
+<!--
+  PROFILE PHOTO: save it as assets/profile.jpg, then replace this comment with:
+  <img class="profile" src="assets/profile.jpg" alt="Portrait of Dineshkumar M">
+  (Adjust the alt text to describe the actual photo.)
+-->
+
+::: {}
+# Dineshkumar M
+
+[Data Scientist (RWE) · Statistical Programmer · Statistician]{.hero-role}
+
+I have 3+ years of experience in real-world evidence, based in Chennai, India.
+I work with healthcare and clinical data: building cohorts, fitting statistical
+models, running survival analyses and producing reports, all in reproducible R
+workflows.
+
+::: {.contact-links}
+[<i class="bi bi-envelope" aria-hidden="true"></i> Email](mailto:dineshkumarm740@gmail.com)
+[<i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn](https://www.linkedin.com/in/m-dineshkumar/)
+[<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/dinesh-stat)
+[<i class="bi bi-journal-code" aria-hidden="true"></i> RPubs](https://rpubs.com/dinesh_km)
+[<i class="bi bi-file-earmark-person" aria-hidden="true"></i> Resume](https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing)
+:::
+:::
+:::
+
+## Skills
+
+::: {.skills-grid}
+::: {}
+### Programming
+- R
+- SQL
+- SAS
+:::
+
+::: {}
+### Statistical methods
+- Survival analysis
+- Cox models
+- Competing risks
+- Multistate models
+:::
+
+::: {}
+### Data and standards
+- Real-world data
+- EHR/EMR
+- SDTM
+- TFLs
+:::
+:::
+
+<!--
+## Experience
+
+Add one block per job, newest first. Keep 2-3 points per job.
+
+::: {.timeline}
+::: {.timeline-item}
+[MMM YYYY – Present]{.timeline-dates}
+
+### Role, Company
+
+- Point one
+- Point two
+:::
+:::
+
+## Education
+
+::: {.timeline}
+::: {.timeline-item}
+[YYYY]{.timeline-dates}
+
+### Degree, Institution
+:::
+:::
+-->
+
+<!--
+## Featured projects
+
+::: {#featured-projects}
+:::
+
+[All projects →](projects.qmd){.section-more}
+-->
+
+## Latest posts
+
+::: {#latest-posts}
+:::
+
+[All posts →](blog.qmd){.section-more}

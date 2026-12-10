@@ -1,0 +1,62 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!_templates/"
+    - "!README.md"
+    - "!projects.qmd"   # remove this line when the first project is added
+
+execute:
+  freeze: auto
+
+website:
+  title: "Dineshkumar M"
+  description: "Dineshkumar M is a Data Scientist in real-world evidence (RWE), statistical programmer and statistician based in Chennai, India, working with R, SQL and SAS on healthcare and clinical data."
+  site-url: "https://dinesh-stat.github.io"
+  repo-url: "https://github.com/dinesh-stat/dinesh-stat.github.io"
+  favicon: assets/favicon.png
+  image: assets/social-card.png
+  image-alt: "Card reading Dineshkumar M, RWE Data Scientist, Statistical Programmer and Statistician."
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+  search:
+    location: navbar
+    type: overlay
+  page-navigation: false
+  navbar:
+    title: "Dineshkumar M"
+    left:
+      - href: index.qmd
+        text: Home
+      # Uncomment once the first project is in projects/:
+      # - href: projects.qmd
+      #   text: Projects
+      - href: blog.qmd
+        text: Blog
+    right:
+      - icon: github
+        href: https://github.com/dinesh-stat
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/m-dineshkumar/
+        aria-label: LinkedIn
+      - icon: envelope
+        href: "mailto:dineshkumarm740@gmail.com"
+        aria-label: Email
+  page-footer:
+    left: "© 2026 Dineshkumar M"
+    right: "Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss, styles/custom.scss]
+      dark: [darkly, styles/dark.scss, styles/custom.scss]
+    respect-user-color-scheme: true
+    toc: false
+    smooth-scroll: false
+    link-external-newwindow: false
+    code-copy: true
+    lang: en

@@ -1,0 +1,24 @@
+---
+title: "Post title"
+description: "One sentence shown in listings and in search previews."
+date: 2027-01-15
+categories: [R, Statistics]
+# image: cover.png          # optional; keep it in this folder
+# image-alt: "Describe what the image shows"
+draft: true                 # change to false (or delete) when ready to publish
+---
+
+Write the post here. R code runs when the post is rendered; with
+`freeze: auto` the results are saved in `_freeze/` and only rerun when this
+file changes.
+
+```{r}
+summary(cars)
+```
+
+Every figure needs alt text:
+
+```{r}
+#| fig-alt: "Scatter plot of stopping distance against speed for 50 cars; distance rises with speed."
+plot(cars)
+```

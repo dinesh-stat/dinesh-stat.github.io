@@ -1,0 +1,98 @@
+/*-- scss:rules --*/
+
+// No motion: keep reading immediate.
+*, *::before, *::after {
+  scroll-behavior: auto !important;
+}
+
+body {
+  line-height: 1.65;
+}
+
+.hero {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 1rem 0 2rem;
+
+  img.profile {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .hero-role {
+    font-size: 1.2rem;
+    color: $primary;
+    margin: 0.25rem 0 0.75rem;
+    font-weight: 600;
+  }
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.contact-links a {
+  margin-right: 1rem;
+  white-space: nowrap;
+}
+
+// Skills: plain grouped lists, no percentage bars.
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem 1.5rem;
+
+  h3 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+    color: $primary;
+  }
+
+  ul {
+    padding-left: 1.1rem;
+    margin: 0;
+  }
+}
+
+// Experience / education timeline (used once entries are added to index.qmd).
+.timeline {
+  border-left: 2px solid $primary;
+  padding-left: 1.25rem;
+  margin-left: 0.4rem;
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.25rem - 6px);
+      top: 0.45rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $primary;
+    }
+
+    .timeline-dates {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 0.1rem 0 0.3rem;
+    }
+  }
+}
+
+.section-more {
+  margin-top: 0.5rem;
+}

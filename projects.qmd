@@ -1,0 +1,16 @@
+---
+title: "Projects"
+description: "Case studies by Dineshkumar M in real-world evidence and survival analysis, built on public or synthetic data."
+listing:
+  contents: "projects/*/index.qmd"
+  sort: "date desc"
+  type: grid
+  categories: true
+  fields: [image, title, description, categories]
+  image-height: 180px
+page-layout: full
+title-block-banner: false
+---
+
+Each project is built on public or synthetic data and follows the same
+outline: problem, data, method, result and code.

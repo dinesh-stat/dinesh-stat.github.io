@@ -1,0 +1,25 @@
+# Posts that still live on the old site. When a post's source is moved into
+# posts/<slug>/index.qmd, delete its entry here.
+- title: "Understanding Correlation"
+  date: 2026-03-22
+  description: "Read on the original blog."
+  path: https://dineshkumar-m.vercel.app/blog
+  categories: [Statistics]
+
+- title: "Survival Analysis and Censoring"
+  date: 2026-03-15
+  description: "Read on the original blog."
+  path: https://dineshkumar-m.vercel.app/blog
+  categories: [Statistics, Survival analysis]
+
+- title: "The Three Dots in R"
+  date: 2026-03-01
+  description: "Read on the original blog."
+  path: https://dineshkumar-m.vercel.app/blog
+  categories: [R]
+
+- title: "Propensity Score Matching and Weighting"
+  date: 2026-03-01
+  description: "Read on the original blog."
+  path: https://dineshkumar-m.vercel.app/blog
+  categories: [Statistics, Causal inference]
