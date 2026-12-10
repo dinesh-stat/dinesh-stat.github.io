@@ -1,25 +1,25 @@
 # Posts that still live on the old site. When a post's source is moved into
 # posts/<slug>/index.qmd, delete its entry here.
-- title: "Understanding Correlation"
+- title: "Understanding Correlation: Pearson, Spearman, and Kendall Explained"
   date: 2026-03-22
-  description: "Read on the original blog."
-  path: https://dineshkumar-m.vercel.app/blog
+  description: "Correlation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in research, business, or applied analytics."
+  path: https://dineshkumar-m.vercel.app/rpubs/understanding-correlation-pearson-spearman-and-kendall
   categories: [Statistics]
 
-- title: "Survival Analysis and Censoring"
+- title: "Survival Analysis: Understanding and Visualizing Censoring"
   date: 2026-03-15
-  description: "Read on the original blog."
-  path: https://dineshkumar-m.vercel.app/blog
+  description: "A comprehensive guide to understanding and visualizing censored data in survival analysis. Learn how to handle incomplete time-to-event data, plot patient journeys using ggplot2, and identify informative censoring."
+  path: https://dineshkumar-m.vercel.app/rpubs/survival-analysis-understanding-and-visualizing-censoring
   categories: [Statistics, Survival analysis]
 
-- title: "The Three Dots in R"
+- title: "The Three Dots (...) in R"
   date: 2026-03-01
-  description: "Read on the original blog."
-  path: https://dineshkumar-m.vercel.app/blog
+  description: "Learn how the ... (ellipsis) works in R, why it powers flexible functions like apply() and plot(), and how to use it properly in your own statistical programming workflows."
+  path: https://dineshkumar-m.vercel.app/blog/the-three-dots-in-r
   categories: [R]
 
-- title: "Propensity Score Matching and Weighting"
+- title: "Propensity Score Matching and Weighting Tutorial"
   date: 2026-03-01
-  description: "Read on the original blog."
-  path: https://dineshkumar-m.vercel.app/blog
-  categories: [Statistics, Causal inference]
+  description: "Randomization is rare in Real-World Evidence (RWE), so treatment groups are often biased at baseline. This tutorial shows how to adjust observational data using PSM (MatchIt) and IPTW (WeightIt), evaluate balance with cobalt, and run Cox and Kaplan–Meier survival analyses. Fully reproducible and designed for RWE workflows."
+  path: https://dineshkumar-m.vercel.app/rpubs/propensity-score-matching-and-weighting-tutorial
+  categories: [Statistics, Causal inference, Survival analysis]
