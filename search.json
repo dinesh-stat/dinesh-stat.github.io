@@ -1,5 +1,54 @@
 [
   {
+    "objectID": "projects/miclin/index.html",
+    "href": "projects/miclin/index.html",
+    "title": "miclin: Multiple Imputation for Causal Inference and Clinical Reporting",
+    "section": "",
+    "text": "Source on GitHub  Documentation"
+  },
+  {
+    "objectID": "projects/miclin/index.html#problem",
+    "href": "projects/miclin/index.html#problem",
+    "title": "miclin: Multiple Imputation for Causal Inference and Clinical Reporting",
+    "section": "Problem",
+    "text": "Problem\nReal-world clinical data almost always have missing covariates, and treatment groups are not randomised. A sound analysis has to impute the missing values, then match or weight patients within each imputed dataset, check balance, fit the outcome model, and pool the results with Rubin’s rules. Doing this by hand across mice, MatchIt, WeightIt, cobalt, survival and gtsummary is long and easy to get wrong."
+  },
+  {
+    "objectID": "projects/miclin/index.html#what-miclin-does",
+    "href": "projects/miclin/index.html#what-miclin-does",
+    "title": "miclin: Multiple Imputation for Causal Inference and Clinical Reporting",
+    "section": "What miclin does",
+    "text": "What miclin does\nmiclin is a wrapper: the statistics are done by those established packages, and miclin adds the workflow, sensible defaults, pooling and reporting.\n\nPlan and impute: diagnoses missingness, recommends the number of imputations (White, Royston and Wood 2011; von Hippel 2020) and a method for each variable with the reason, adds the Nelson-Aalen cumulative hazard to survival imputation models (White and Royston 2009), and checks the result.\nMatch and weight: propensity-score matching or weighting within each imputation (Leyrat et al. 2019), with balance and overlap checks.\nOutcome models: Cox, Fine-Gray and generalized linear models, Kaplan-Meier and cumulative incidence curves, RMST.\nReporting: every estimate pooled by Rubin’s rules and returned as gtsummary tables; sensitivity analyses and E-values.\n\nEvery function also works on a complete data frame."
+  },
+  {
+    "objectID": "projects/miclin/index.html#data",
+    "href": "projects/miclin/index.html#data",
+    "title": "miclin: Multiple Imputation for Causal Inference and Clinical Reporting",
+    "section": "Data",
+    "text": "Data\nThe examples use miclin_cohort, a simulated observational cohort of 1,000 patients with a binary treatment, a survival outcome and missing covariates. No real patient data is used."
+  },
+  {
+    "objectID": "projects/miclin/index.html#example",
+    "href": "projects/miclin/index.html#example",
+    "title": "miclin: Multiple Imputation for Causal Inference and Clinical Reporting",
+    "section": "Example",
+    "text": "Example\n# install.packages(\"remotes\")\nremotes::install_github(\"dinesh-stat/miclin\")\n\nlibrary(miclin)\nlibrary(survival)\n\nimp &lt;- mi_impute(miclin_cohort, treatment = \"treated\", time = \"time\",\n                 event = \"event\", id = \"id\", m_rule = \"fixed\", m = 5,\n                 seed = 2026)\n\nps &lt;- treated ~ age + sex + bmi + diabetes + stage + smoking + egfr + crp\nw  &lt;- mi_weight(imp, ps, estimand = \"ATE\")\n\ntbl_balance(mi_balance(w))          # balance, pooled over imputations\ntbl_cox_compare(\n  Crude        = mi_cox(imp, Surv(time, event) ~ treated),\n  `IPTW (ATE)` = mi_cox(w,   Surv(time, event) ~ treated)\n)"
+  },
+  {
+    "objectID": "projects/miclin/index.html#result",
+    "href": "projects/miclin/index.html#result",
+    "title": "miclin: Multiple Imputation for Causal Inference and Clinical Reporting",
+    "section": "Result",
+    "text": "Result\nAfter inverse probability of treatment weighting, every covariate has an absolute standardized mean difference below 0.1 in all five imputations.\n\n\n\nLove plot of absolute standardized mean differences before and after weighting. Before adjustment several covariates, such as age and cancer stage, are above 0.3; after weighting all are close to zero, well below the 0.1 threshold.\n\n\n\nTreatment hazard ratios pooled over five imputations with Rubin’s rules (simulated data).\n\n\nAnalysis\nHazard ratio\n95% CI\np-value\n\n\n\n\nCrude\n0.83\n0.70, 0.97\n0.023\n\n\nIPTW (ATE)\n0.78\n0.66, 0.93\n0.005\n\n\n\n\n\n\nWeighted Kaplan-Meier curves for untreated (0) and treated (1) patients with confidence bands and a number-at-risk table, pooled over five imputations."
+  },
+  {
+    "objectID": "projects/miclin/index.html#code",
+    "href": "projects/miclin/index.html#code",
+    "title": "miclin: Multiple Imputation for Causal Inference and Clinical Reporting",
+    "section": "Code",
+    "text": "Code\nSource, tests and vignettes: github.com/dinesh-stat/miclin. Full reference and articles: dinesh-stat.github.io/miclin."
+  },
+  {
     "objectID": "posts/understanding-correlation/index.html",
     "href": "posts/understanding-correlation/index.html",
     "title": "Understanding Correlation: Pearson, Spearman, and Kendall Explained",
@@ -18,7 +67,7 @@
     "href": "index.html",
     "title": "Dineshkumar M",
     "section": "",
-    "text": "Dineshkumar M\nData Scientist (RWE) · Statistical Programmer · Statistician\n Chennai, Tamil Nadu, India\nI am a Data Scientist and Statistical Programmer with experience working on real-world healthcare and clinical datasets. I build end-to-end analytical workflows — from data preparation and cohort construction to statistical modeling and reporting. My work focuses on survival analysis, data visualization, and reproducible R-based analytics designed to support research and data-driven decision making.\n\nR Survival analysis Real world data SQL Cox models TFLs EHR/EMR SDTM Competing & multistate models Statistical analysis SAS\n\n\n\n3+ Yrs RWE\n\n\nR•SQL Core stack\n\n\n\nSee Profile LinkedIn\n\n\n\n\n\n\n\n\n\n  Latest posts\n  From the Blog\n  See all posts ↗\n\n\n\n\n\n\n\n\n\n\n\nUnderstanding Correlation: Pearson, Spearman, and Kendall Explained\n\n\n\nStatistics\n\n\n\nCorrelation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in…\n\n\n\nMarch 22, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nSurvival Analysis: Understanding and Visualizing Censoring\n\n\n\nStatistics\n\nSurvival analysis\n\n\n\nA comprehensive guide to understanding and visualizing censored data in survival analysis. Learn how to handle incomplete time-to-event data, plot patient journeys using…\n\n\n\nMarch 15, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPropensity Score Matching and Weighting Tutorial\n\n\n\nStatistics\n\nCausal inference\n\nSurvival analysis\n\n\n\nRandomization is rare in Real-World Evidence (RWE), so treatment groups are often biased at baseline. This tutorial shows how to adjust observational data using PSM…\n\n\n\nMarch 1, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Dineshkumar M\nData Scientist (RWE) · Statistical Programmer · Statistician\n Chennai, Tamil Nadu, India\nI am a Data Scientist and Statistical Programmer with experience working on real-world healthcare and clinical datasets. I build end-to-end analytical workflows — from data preparation and cohort construction to statistical modeling and reporting. My work focuses on survival analysis, data visualization, and reproducible R-based analytics designed to support research and data-driven decision making.\n\nR Survival analysis Real world data SQL Cox models TFLs EHR/EMR SDTM Competing & multistate models Statistical analysis SAS\n\n\n\n3+ Yrs RWE\n\n\nR•SQL Core stack\n\n\n\nSee Profile LinkedIn\n\n\n\n\n\n\n\n\n  Featured projects\n  What I build\n  See all projects ↗\n\n\n\n\n\n\n\n\n\n\n\nmiclin: Multiple Imputation for Causal Inference and Clinical Reporting\n\n\n\nR package\n\nMultiple imputation\n\nCausal inference\n\nSurvival analysis\n\n\n\nAn R package that takes a clinical cohort with missing data through multiple imputation, matching or weighting, survival models and Rubin’s-rules pooling to publication…\n\n\n\n\n\nNo matching items\n\n\n  Latest posts\n  From the Blog\n  See all posts ↗\n\n\n\n\n\n\n\n\n\n\n\nUnderstanding Correlation: Pearson, Spearman, and Kendall Explained\n\n\n\nStatistics\n\n\n\nCorrelation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in…\n\n\n\nMarch 22, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nSurvival Analysis: Understanding and Visualizing Censoring\n\n\n\nStatistics\n\nSurvival analysis\n\n\n\nA comprehensive guide to understanding and visualizing censored data in survival analysis. Learn how to handle incomplete time-to-event data, plot patient journeys using…\n\n\n\nMarch 15, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nPropensity Score Matching and Weighting Tutorial\n\n\n\nStatistics\n\nCausal inference\n\nSurvival analysis\n\n\n\nRandomization is rare in Real-World Evidence (RWE), so treatment groups are often biased at baseline. This tutorial shows how to adjust observational data using PSM…\n\n\n\nMarch 1, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/survival-analysis-censoring/index.html",
@@ -26,5 +75,12 @@
     "title": "Survival Analysis: Understanding and Visualizing Censoring",
     "section": "",
     "text": "Open this post on its own page ↗"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "R packages and analyses built on public or simulated data. Each page covers the problem, the data, the method, the result and the code.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nmiclin: Multiple Imputation for Causal Inference and Clinical Reporting\n\n\n\nR package\n\nMultiple imputation\n\nCausal inference\n\nSurvival analysis\n\n\n\nAn R package that takes a clinical cohort with missing data through multiple imputation, matching or weighting, survival models and Rubin’s-rules pooling to publication…\n\n\n\n\n\nNo matching items"
   }
 ]

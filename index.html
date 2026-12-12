@@ -51,8 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-2204fab946da871707107a14bb5ae078.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f2900f1365e0496e32ae0b75224acb6a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3fea5181608a6d55d44f0df386a620b1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-73ba33a008b6ed56a5cc0cb9d4bd54da.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7a169110574b63785b7250f30cc645d9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,6 +96,28 @@ ul.task-list li input[type="checkbox"] {
 
     window['quarto-listings'] = window['quarto-listings'] || {};
     window['quarto-listings']['listing-latest-posts'] = new List('listing-latest-posts', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-featured-projects .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-featured-projects'] = new List('listing-featured-projects', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -338,6 +360,10 @@ window.Quarto = {
     <a class="nav-link" href="./blog.html"> 
 <span class="menu-text">Blogs</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
@@ -381,6 +407,7 @@ window.Quarto = {
 
 
 <div class="hero">
+<canvas class="hero-canvas" aria-hidden="true"></canvas>
 <div class="hero-text">
 <div class="hero-name" role="heading" aria-level="1">Dineshkumar M</div>
 <p><span class="hero-role">Data Scientist (RWE) · Statistical Programmer · Statistician</span></p>
@@ -431,14 +458,43 @@ Add one block per job, newest first. Keep 2-3 points per job.
 :::
 :::
 -->
-<!--
-## Featured projects
+<div class="section-head">
+  <span class="eyebrow">Featured projects</span>
+  <h2 class="section-title anchored">What I build</h2>
+  <a class="section-more" href="projects.html">See all projects ↗</a>
+</div>
+<div id="listing-featured-projects" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-2">
+<div class="g-col-1" data-index="0" data-categories="UiUyMHBhY2thZ2UlMkNNdWx0aXBsZSUyMGltcHV0YXRpb24lMkNDYXVzYWwlMjBpbmZlcmVuY2UlMkNTdXJ2aXZhbCUyMGFuYWx5c2lz" data-listing-date-sort="1796668200000" data-listing-file-modified-sort="1797097732588" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="555">
+<a href="./projects/miclin/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./projects/miclin/km-curves.png" class="thumbnail-image card-img" style="height: 260px;" alt="Weighted Kaplan-Meier curves for treated and untreated patients with confidence bands and a number-at-risk table, pooled over five imputations.">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+miclin: Multiple Imputation for Causal Inference and Clinical Reporting
+</h5>
+<div class="listing-categories">
 
-::: {#featured-projects}
-:::
+<div class="listing-category" onclick="window.quartoListingCategory('UiUyMHBhY2thZ2U='); return false;">R package</div>
 
-[All projects →](projects.qmd){.section-more}
--->
+<div class="listing-category" onclick="window.quartoListingCategory('TXVsdGlwbGUlMjBpbXB1dGF0aW9u'); return false;">Multiple imputation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Q2F1c2FsJTIwaW5mZXJlbmNl'); return false;">Causal inference</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U3Vydml2YWwlMjBhbmFseXNpcw=='); return false;">Survival analysis</div>
+
+</div>
+<div class="card-text listing-description">
+<p>An R package that takes a clinical cohort with missing data through multiple imputation, matching or weighting, survival models and Rubin’s-rules pooling to publication…</p>
+</div>
+</div>
+</div></a>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
 <div class="section-head">
   <span class="eyebrow">Latest posts</span>
   <h2 class="section-title anchored">From the Blog</h2>
@@ -446,7 +502,7 @@ Add one block per job, newest first. Keep 2-3 points per job.
 </div>
 <div id="listing-latest-posts" class="quarto-listing quarto-listing-container-grid">
 <div class="list grid quarto-listing-cols-2">
-<div class="g-col-1" data-index="0" data-categories="U3RhdGlzdGljcw==" data-listing-date-sort="1774117800000" data-listing-file-modified-sort="1797097141796" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="21">
+<div class="g-col-1" data-index="0" data-categories="U3RhdGlzdGljcw==" data-listing-date-sort="1774117800000" data-listing-file-modified-sort="1797097974964" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="21">
 <a href="./posts/understanding-correlation/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -472,7 +528,7 @@ March 22, 2026
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="U3RhdGlzdGljcyUyQ1N1cnZpdmFsJTIwYW5hbHlzaXM=" data-listing-date-sort="1773513000000" data-listing-file-modified-sort="1797097141798" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="20">
+<div class="g-col-1" data-index="1" data-categories="U3RhdGlzdGljcyUyQ1N1cnZpdmFsJTIwYW5hbHlzaXM=" data-listing-date-sort="1773513000000" data-listing-file-modified-sort="1797097974966" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="20">
 <a href="./posts/survival-analysis-censoring/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -500,7 +556,7 @@ March 15, 2026
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="U3RhdGlzdGljcyUyQ0NhdXNhbCUyMGluZmVyZW5jZSUyQ1N1cnZpdmFsJTIwYW5hbHlzaXM=" data-listing-date-sort="1772303400000" data-listing-file-modified-sort="1797097141802" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="20">
+<div class="g-col-1" data-index="2" data-categories="U3RhdGlzdGljcyUyQ0NhdXNhbCUyMGluZmVyZW5jZSUyQ1N1cnZpdmFsJTIwYW5hbHlzaXM=" data-listing-date-sort="1772303400000" data-listing-file-modified-sort="1797097974969" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="20">
 <a href="./posts/propensity-score-matching-and-weighting/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
@@ -558,6 +614,108 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+</script>
+<script>
+// Animated background for the home page hero: grid, stepped
+// Kaplan-Meier-style curves, censoring marks and a trend line.
+// Draws one still frame for visitors who prefer reduced motion,
+// and pauses while the hero is off screen.
+(function () {
+  var canvas = document.querySelector(".hero-canvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t = 0, raf = 0, visible = true, W = 0, H = 0;
+
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    W = canvas.offsetWidth; H = canvas.offsetHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (still || !raf) draw();
+  }
+
+  var curves = [
+    { base: 0.28, drop: 0.18, steps: 14, color: "rgba(160,160,190,0.22)", lw: 1.5 },
+    { base: 0.42, drop: 0.16, steps: 10, color: "rgba(140,140,170,0.16)", lw: 1.2 },
+    { base: 0.60, drop: 0.14, steps: 16, color: "rgba(120,120,160,0.13)", lw: 1 }
+  ];
+  var dots = [
+    [0.12, 0.24], [0.22, 0.31], [0.35, 0.22], [0.48, 0.38],
+    [0.58, 0.30], [0.68, 0.44], [0.80, 0.36], [0.90, 0.50],
+    [0.28, 0.55], [0.42, 0.62], [0.72, 0.58], [0.15, 0.68]
+  ];
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // grid
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(180,180,200,0.07)";
+    for (var x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // stepped survival curves
+    curves.forEach(function (c) {
+      ctx.beginPath();
+      ctx.strokeStyle = c.color;
+      ctx.lineWidth = c.lw;
+      var stepW = W / c.steps, cy = c.base * H;
+      ctx.moveTo(0, cy);
+      for (var s = 0; s < c.steps; s++) {
+        var x2 = (s + 1) * stepW;
+        ctx.lineTo(x2, cy);
+        cy = Math.min(H * 0.92, cy + (c.drop / c.steps) * H * (0.8 + 0.4 * Math.sin(t + s)));
+        ctx.lineTo(x2, cy);
+      }
+      ctx.stroke();
+    });
+
+    // censoring dots with tick marks
+    dots.forEach(function (p) {
+      var px = p[0] * W, py = p[1] * H + 3 * Math.sin(t * 0.5 + p[0] * 8);
+      ctx.beginPath();
+      ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(160,160,190,0.20)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(px - 3, py - 4); ctx.lineTo(px + 3, py - 4);
+      ctx.strokeStyle = "rgba(160,160,190,0.18)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // regression trend line
+    ctx.beginPath();
+    ctx.strokeStyle = "rgba(150,150,185,0.12)";
+    ctx.lineWidth = 1.5;
+    for (var px = 0; px < W; px += 4) {
+      var n = px / W, py = H * (0.75 - 0.3 * n + 0.03 * Math.sin(n * 12 + t));
+      if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+
+  function loop() {
+    draw();
+    t += 0.006;
+    raf = visible ? requestAnimationFrame(loop) : 0;
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  if (still) return;
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    }).observe(canvas);
+  }
+  raf = requestAnimationFrame(loop);
+})();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

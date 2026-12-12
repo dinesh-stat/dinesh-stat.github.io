@@ -12,7 +12,14 @@
     "items": [
       "/posts/understanding-correlation/index.html",
       "/posts/survival-analysis-censoring/index.html",
-      "/posts/propensity-score-matching-and-weighting/index.html"
+      "/posts/propensity-score-matching-and-weighting/index.html",
+      "/projects/miclin/index.html"
+    ]
+  },
+  {
+    "listing": "/projects.html",
+    "items": [
+      "/projects/miclin/index.html"
     ]
   }
 ]
