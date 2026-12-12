@@ -1,10 +1,28 @@
 /*-- scss:defaults --*/
-$primary: #1f3a68;          // navy accent
-$link-color: #1f3a68;
-$navbar-bg: #ffffff;
-$navbar-fg: #1f3a68;
-$navbar-hl: #0f2347;
 $body-bg: #ffffff;
-$body-color: #1d2430;
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$body-color: #0a0a0a;
+$primary: #0a0a0a;
+$link-color: #0a0a0a;
+$text-muted: #52525b;         // 7.7:1 on white
+$border-color: #e4e4e7;
+$navbar-bg: #ffffff;
+$navbar-fg: #3f3f46;
+$navbar-hl: #000000;
 $footer-bg: #ffffff;
+$footer-fg: #52525b;
+
+// Used by custom.scss
+$chip-bg: #f4f4f5;
+$chip-fg: #3f3f46;            // > 9:1 on $chip-bg
+$chip-border: #d4d4d8;
+$grid-line: rgba(0, 0, 0, 0.04);
+$btn-solid-bg: #0a0a0a;
+$btn-solid-fg: #ffffff;
+$accent-dot: #16a34a;
+
+$font-family-sans-serif: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-family-monospace: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$headings-font-weight: 600;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;

@@ -16,11 +16,12 @@ _quarto.yml          site settings: navbar, themes, SEO, freeze
 index.qmd            Home page
 blog.qmd             Blog listing (newest first, categories, search)
 projects.qmd         Projects listing
-external-posts.yml   older posts that still live on the old site
+blogs/               your blog HTML files, pictures and blogs.json
+_scripts/            build_blogs.py: turns blogs.json into blog pages
 posts/               one folder per post:    posts/<slug>/index.qmd
 projects/            one folder per project: projects/<slug>/index.qmd
 _templates/          copy-and-edit templates for a post and a project
-assets/              favicon, social preview card, profile photo
+assets/              favicon, social card, profile photo (profile.jpg)
 styles/              light and dark themes (navy accent)
 ```
 
@@ -32,7 +33,47 @@ quarto preview
 
 This opens the site in a browser and reloads it when you save a file.
 
-## Add a blog post
+## Add a blog post (HTML or RPubs file)
+
+Most posts are HTML files, such as a page you published on RPubs or an
+R Markdown / Quarto page you rendered yourself.
+
+1. Put the HTML file in `blogs/`, for example `blogs/kaplan-meier-basics.html`.
+   For an RPubs post, open it on rpubs.com and save the page, or copy the
+   `.html` you knitted in RStudio.
+2. Optional: put a card picture in `blogs/images/`, for example
+   `blogs/images/kaplan-meier-basics.png`.
+3. Add an entry to `blogs/blogs.json`:
+
+   ```json
+   {
+     "slug": "kaplan-meier-basics",
+     "title": "Kaplan-Meier Basics",
+     "date": "2026-12-20",
+     "description": "One or two sentences shown on the card.",
+     "categories": ["Statistics", "Survival analysis"],
+     "type": "rpubs",
+     "file": "kaplan-meier-basics.html",
+     "image": "images/kaplan-meier-basics.png",
+     "image_alt": "What the picture shows."
+   }
+   ```
+
+   - `slug`: short, lowercase, no spaces. It becomes the address `/posts/<slug>/`.
+   - `file` and `image` are paths inside `blogs/`.
+   - `type` is a label for you (`rpubs` or `html`); it does not change anything.
+   - Add `"draft": true` to hide a post while you work on it.
+4. Run `quarto preview` (or `quarto render`).
+
+Before every render, `_scripts/build_blogs.py` reads `blogs/blogs.json` and
+writes `posts/<slug>/index.qmd` for each entry. That page shows your HTML file
+full-height inside the site, and the post appears on the Blog page, the home
+page, the categories and the RSS feed. Do not edit those generated pages: edit
+the JSON and render again. An entry whose HTML file is missing is skipped, with
+a message in the render output. Everything (pages, HTML files, pictures) is
+served from GitHub Pages; nothing is loaded from another site.
+
+## Write a post directly in Quarto
 
 1. Copy the template folder and give it a short, lowercase name:
 
@@ -46,15 +87,8 @@ This opens the site in a browser and reloads it when you save a file.
    pictures).
 4. Delete the `draft: true` line, then preview with `quarto preview`.
 
-The post appears on the Blog page and in "Latest posts" on the home page.
 Because `freeze: auto` is on, R code runs only when that post changes. The
 results are saved in `_freeze/`, so **commit `_freeze/`** along with the post.
-
-### Moving an old post over
-
-The four older posts are listed in `external-posts.yml` and link to the old site.
-To move one, create its folder under `posts/` with the same title and date, then
-delete its entry from `external-posts.yml`.
 
 ## Add a project
 

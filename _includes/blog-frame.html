@@ -1,0 +1,21 @@
+<script>
+// Grow each blog frame to the full height of the post inside it.
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("iframe.blog-frame").forEach(function (frame) {
+    function fit() {
+      try {
+        var doc = frame.contentDocument;
+        if (doc && doc.documentElement) {
+          frame.style.height = doc.documentElement.scrollHeight + "px";
+        }
+      } catch (e) { /* not same-origin: keep the CSS height */ }
+    }
+    frame.addEventListener("load", function () {
+      fit();
+      try {
+        new ResizeObserver(fit).observe(frame.contentDocument.documentElement);
+      } catch (e) {}
+    });
+  });
+});
+</script>

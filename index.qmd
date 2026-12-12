@@ -8,12 +8,13 @@ listing:
   - id: latest-posts
     contents:
       - "posts/*/index.qmd"
-      - external-posts.yml
     sort: "date desc"
-    type: default
-    max-items: 3
-    fields: [date, title, description, categories]
-    date-format: "D MMM YYYY"
+    type: grid
+    grid-columns: 2
+    image-height: 260px
+    max-items: 4
+    fields: [image, date, title, description, categories]
+    date-format: "MMMM D, YYYY"
     categories: false
     sort-ui: false
     filter-ui: false
@@ -30,56 +31,45 @@ listing:
 ---
 
 ::: {.hero}
-<!--
-  PROFILE PHOTO: save it as assets/profile.jpg, then replace this comment with:
-  <img class="profile" src="assets/profile.jpg" alt="Portrait of Dineshkumar M">
-  (Adjust the alt text to describe the actual photo.)
--->
-
-::: {}
-# Dineshkumar M
+::: {.hero-text}
+```{=html}
+<div class="hero-name" role="heading" aria-level="1">Dineshkumar M</div>
+```
 
 [Data Scientist (RWE) · Statistical Programmer · Statistician]{.hero-role}
 
-I have 3+ years of experience in real-world evidence, based in Chennai, India.
-I work with healthcare and clinical data: building cohorts, fitting statistical
-models, running survival analyses and producing reports, all in reproducible R
-workflows.
+[<i class="bi bi-geo-alt" aria-hidden="true"></i> Chennai, Tamil Nadu, India]{.hero-location}
 
-::: {.contact-links}
-[<i class="bi bi-envelope" aria-hidden="true"></i> Email](mailto:dineshkumarm740@gmail.com)
-[<i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn](https://www.linkedin.com/in/m-dineshkumar/)
-[<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/dinesh-stat)
-[<i class="bi bi-journal-code" aria-hidden="true"></i> RPubs](https://rpubs.com/dinesh_km)
-[<i class="bi bi-file-earmark-person" aria-hidden="true"></i> Resume](https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing)
-:::
-:::
-:::
+I am a Data Scientist and Statistical Programmer with experience working on
+real-world healthcare and clinical datasets. I build end-to-end analytical
+workflows — from data preparation and cohort construction to statistical
+modeling and reporting. My work focuses on survival analysis, data
+visualization, and reproducible R-based analytics designed to support research
+and data-driven decision making.
 
-## Skills
-
-::: {.skills-grid}
-::: {}
-### Programming
-- R
-- SQL
-- SAS
+::: {.chips aria-label="Skills"}
+[R]{.chip} [Survival analysis]{.chip} [Real world data]{.chip} [SQL]{.chip}
+[Cox models]{.chip} [TFLs]{.chip} [EHR/EMR]{.chip} [SDTM]{.chip}
+[Competing & multistate models]{.chip} [Statistical analysis]{.chip} [SAS]{.chip}
 :::
 
-::: {}
-### Statistical methods
-- Survival analysis
-- Cox models
-- Competing risks
-- Multistate models
+::: {.stats}
+::: {.stat}
+[3+]{.stat-value} [Yrs RWE]{.stat-label}
+:::
+::: {.stat}
+[R•SQL]{.stat-value} [Core stack]{.stat-label}
+:::
 :::
 
-::: {}
-### Data and standards
-- Real-world data
-- EHR/EMR
-- SDTM
-- TFLs
+::: {.hero-actions}
+[See Profile](https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing){.btn-solid}
+[LinkedIn](https://www.linkedin.com/in/m-dineshkumar/){.btn-outline}
+:::
+:::
+
+::: {.hero-photo}
+<img src="assets/profile.jpg" onerror="this.parentElement.hidden=true" alt="Portrait of Dineshkumar M" width="360" height="416">
 :::
 :::
 
@@ -119,9 +109,13 @@ Add one block per job, newest first. Keep 2-3 points per job.
 [All projects →](projects.qmd){.section-more}
 -->
 
-## Latest posts
+```{=html}
+<div class="section-head">
+  <span class="eyebrow">Latest posts</span>
+  <h2 class="section-title">From the Blog</h2>
+  <a class="section-more" href="blog.html">See all posts ↗</a>
+</div>
+```
 
 ::: {#latest-posts}
 :::
-
-[All posts →](blog.qmd){.section-more}

@@ -1,17 +1,18 @@
 ---
-title: "Blog"
+title: "Discover my latest blogs"
 description: "Posts by Dineshkumar M on statistics, survival analysis, causal inference and R."
 listing:
   contents:
     - "posts/*/index.qmd"
-    - external-posts.yml
   sort: "date desc"
-  type: default
+  type: grid
+  grid-columns: 2
+  image-height: 260px
   categories: true
   sort-ui: true
   filter-ui: true
-  date-format: "D MMM YYYY"
-  fields: [date, title, description, categories]
+  date-format: "MMMM D, YYYY"
+  fields: [image, date, title, description, categories]
   feed: true
 page-layout: full
 title-block-banner: false

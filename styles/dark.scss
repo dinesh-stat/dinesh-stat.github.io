@@ -1,19 +1,38 @@
 /*-- scss:defaults --*/
-$primary: #8fb3ff;          // light navy for contrast on dark
-$link-color: #8fb3ff;
-$navbar-bg: #121826;
-$navbar-fg: #dbe5ff;
+// Near-black, monochrome look.
+$body-bg: #0a0a0a;
+$body-color: #f5f5f5;
+$primary: #f5f5f5;
+$link-color: #f5f5f5;
+$text-muted: #a1a1aa;         // 7.5:1 on $body-bg
+$border-color: #27272a;
+$navbar-bg: #0a0a0a;
+$navbar-fg: #d4d4d8;
 $navbar-hl: #ffffff;
-$body-bg: #121826;
-$body-color: #e3e8f2;
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$footer-bg: #121826;
+$footer-bg: #0a0a0a;
+$footer-fg: #a1a1aa;
+
+// Used by custom.scss
+$chip-bg: rgba(39, 39, 42, 0.5);
+$chip-fg: #c4c4cc;            // > 9:1 on $body-bg
+$chip-border: #3f3f46;
+$grid-line: rgba(255, 255, 255, 0.035);
+$btn-solid-bg: #f5f5f5;
+$btn-solid-fg: #0a0a0a;
+$accent-dot: #22c55e;
+
+$font-family-sans-serif: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$font-family-monospace: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$headings-font-weight: 600;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
 
 /*-- scss:rules --*/
 // Category chips: raise contrast on the dark background (WCAG AA).
 .listing-category,
 .quarto-listing-category .category,
 .quarto-category {
-  color: #d5deef !important;
-  border-color: #8a99b8 !important;
+  color: #d4d4d8 !important;
+  border-color: #52525b !important;
 }

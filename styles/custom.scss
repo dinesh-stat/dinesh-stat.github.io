@@ -7,62 +7,182 @@
 
 body {
   line-height: 1.65;
+  // Faint square grid behind everything.
+  background-image:
+    linear-gradient($grid-line 1px, transparent 1px),
+    linear-gradient(90deg, $grid-line 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.hero {
-  display: flex;
-  gap: 1.75rem;
-  align-items: center;
-  flex-wrap: wrap;
-  margin: 1rem 0 2rem;
+.mono, .chip, .stat, .hero-role, .hero-location, .eyebrow,
+.listing-date, .listing-category, .quarto-category {
+  font-family: $font-family-monospace;
+}
 
-  img.profile {
-    width: 140px;
-    height: 140px;
-    object-fit: cover;
+// Navbar: brand dot before the name, bordered bottom edge.
+.navbar {
+  border-bottom: 1px solid $border-color;
+  .navbar-title::before {
+    content: "";
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-right: 0.6rem;
     border-radius: 50%;
+    background: $accent-dot;
+    vertical-align: 0.05em;
   }
-
-  .hero-role {
-    font-size: 1.2rem;
-    color: $primary;
-    margin: 0.25rem 0 0.75rem;
-    font-weight: 600;
-  }
-
-  h1 {
-    margin: 0;
-  }
+  .nav-link { font-weight: 500; }
 }
 
-.contact-links a {
-  margin-right: 1rem;
-  white-space: nowrap;
-}
-
-// Skills: plain grouped lists, no percentage bars.
-.skills-grid {
+// ---------- Hero ----------
+.hero {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem 1.5rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  margin: 2.5rem 0 4rem;
 
-  h3 {
-    font-size: 1rem;
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-name {
+    margin: 0 0 0.75rem;
+    line-height: 1.1;
+    font-size: clamp(2.2rem, 5vw, 3.25rem);
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.4rem;
-    color: $primary;
+    letter-spacing: -0.01em;
   }
 
-  ul {
-    padding-left: 1.1rem;
-    margin: 0;
+  .hero-role, .hero-location {
+    display: block;
+    color: $text-muted;
+    font-size: 0.9rem;
   }
+  .hero-location { margin: 0.25rem 0 1.25rem; }
+
+  p { color: $body-color; max-width: 40rem; }
+
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin-left: auto;
+    border: 1px solid $border-color;
+    @media (max-width: 860px) { margin: 0 auto; }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+}
+.chip {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;              // 12px
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $chip-fg;
+  background: $chip-bg;
+  border: 1px solid $chip-border;
+}
+
+.stats {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 5.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid $chip-border;
+  background: $chip-bg;
+  .stat-value { font-weight: 600; font-size: 1rem; color: $body-color; }
+  .stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: $text-muted;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  a {
+    display: inline-block;
+    padding: 0.55rem 1.1rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border: 1px solid $chip-border;
+  }
+  .btn-solid { background: $btn-solid-bg; color: $btn-solid-fg; border-color: $btn-solid-bg; }
+  .btn-outline { color: $body-color; background: $chip-bg; }
+  a:hover, a:focus-visible { opacity: 0.85; text-decoration: underline; }
+}
+
+// ---------- Section heading ----------
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  border-top: 1px solid $border-color;
+  padding-top: 2rem;
+  margin-bottom: 1.5rem;
+
+  .eyebrow {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $text-muted;
+  }
+  .section-title { margin: 0.25rem 0 0; border: 0; font-size: 1.75rem; }
+  .section-more {
+    font-family: $font-family-monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}
+
+// ---------- Post cards (grid listings) ----------
+.quarto-grid-item.card {
+  background: transparent;
+  border: 1px solid $border-color;
+  transition: none;
+  .card-img-top {
+    margin: 0;
+    border-bottom: 1px solid $border-color;
+    img { width: 100%; object-fit: cover; object-position: center; }
+  }
+  .card-title { font-weight: 600; }
+  .listing-date, .card-other-values {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $text-muted;
+  }
+  .card-text, .listing-description { color: $text-muted; }
+  &:hover { border-color: $chip-border; }
 }
 
 // Experience / education timeline (used once entries are added to index.qmd).
 .timeline {
-  border-left: 2px solid $primary;
+  border-left: 1px solid $chip-border;
   padding-left: 1.25rem;
   margin-left: 0.4rem;
 
@@ -73,17 +193,17 @@ body {
     &::before {
       content: "";
       position: absolute;
-      left: calc(-1.25rem - 6px);
+      left: calc(-1.25rem - 5px);
       top: 0.45rem;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: $primary;
+      width: 9px;
+      height: 9px;
+      background: $body-color;
     }
 
     .timeline-dates {
-      font-size: 0.9rem;
-      opacity: 0.8;
+      font-family: $font-family-monospace;
+      font-size: 0.85rem;
+      color: $text-muted;
     }
 
     h3 {
@@ -93,6 +213,26 @@ body {
   }
 }
 
-.section-more {
-  margin-top: 0.5rem;
+// Footer: "Feel free to connect" row.
+.nav-footer {
+  border-top: 1px solid $border-color;
+  font-family: $font-family-monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+// Blog post pages built from blogs/blogs.json.
+.blog-open {
+  font-family: $font-family-monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.blog-frame {
+  display: block;
+  width: 100%;
+  height: 85vh;           // replaced by the full post height once loaded
+  border: 1px solid $border-color;
+  background: #ffffff;
 }

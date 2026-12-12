@@ -1,6 +1,11 @@
 project:
   type: website
   output-dir: _site
+  # Builds posts/<slug>/index.qmd from blogs/blogs.json before each render.
+  pre-render: _scripts/build_blogs.py
+  # Copy the blog HTML files and images into the site as they are.
+  resources:
+    - "blogs/**"
   render:
     - "*.qmd"
     - "!_templates/"
@@ -28,14 +33,15 @@ website:
   navbar:
     title: "Dineshkumar M"
     left:
-      - href: index.qmd
-        text: Home
+      - href: blog.qmd
+        text: Blogs
       # Uncomment once the first project is in projects/:
       # - href: projects.qmd
       #   text: Projects
-      - href: blog.qmd
-        text: Blog
     right:
+      - text: "See Profile"
+        href: https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing
+        aria-label: "See profile (resume, opens Google Drive)"
       - icon: github
         href: https://github.com/dinesh-stat
         aria-label: GitHub
@@ -46,16 +52,26 @@ website:
         href: "mailto:dineshkumarm740@gmail.com"
         aria-label: Email
   page-footer:
-    left: "© 2026 Dineshkumar M"
-    right: "Built with [Quarto](https://quarto.org)"
+    left: "Feel free to connect"
+    center:
+      - text: Mail
+        href: "mailto:dineshkumarm740@gmail.com"
+      - text: LinkedIn
+        href: https://www.linkedin.com/in/m-dineshkumar/
+      - text: GitHub
+        href: https://github.com/dinesh-stat
+      - text: RPubs
+        href: https://rpubs.com/dinesh_km
+    right: "© 2026 Dineshkumar M"
 
 format:
   html:
     theme:
-      light: [cosmo, styles/light.scss, styles/custom.scss]
       dark: [darkly, styles/dark.scss, styles/custom.scss]
-    respect-user-color-scheme: true
+      light: [cosmo, styles/light.scss, styles/custom.scss]
     toc: false
+    include-in-header: _includes/fonts.html
+    include-after-body: _includes/blog-frame.html
     smooth-scroll: false
     link-external-newwindow: false
     code-copy: true
