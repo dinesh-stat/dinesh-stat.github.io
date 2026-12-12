@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-03-22">
 <meta name="description" content="Correlation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in research, business, or applied analytics.">
 
-<title>Understanding Correlation: Pearson, Spearman, and Kendall Explained – Dineshkumar M</title>
+<title>Understanding Correlation: Pearson, Spearman, and Kendall’s Tau – Dineshkumar M</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -51,8 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-2204fab946da871707107a14bb5ae078.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-73ba33a008b6ed56a5cc0cb9d4bd54da.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-7a169110574b63785b7250f30cc645d9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-6521b08bf7c8d4fa2c50254e328a438c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-b4404e9b5001755f8d42d86265ebd84b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -84,18 +84,20 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 
 
-<meta property="og:title" content="Understanding Correlation: Pearson, Spearman, and Kendall Explained – Dineshkumar M">
+<meta property="og:title" content="Understanding Correlation: Pearson, Spearman, and Kendall’s Tau – Dineshkumar M">
 <meta property="og:description" content="Correlation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in research, business, or applied analytics.">
-<meta property="og:image" content="https://dinesh-stat.github.io/blogs/images/understanding-correlation.png">
+<meta property="og:image" content="https://dinesh-stat.github.io/blogs/images/understanding-correlation.jpg">
 <meta property="og:site_name" content="Dineshkumar M">
-<meta property="og:image:height" content="800">
-<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="640">
+<meta property="og:image:width" content="640">
 <meta property="og:image:alt" content="Illustration of a sloth at a computer comparing Pearson, Spearman and Kendall correlation on three screens.">
-<meta name="twitter:title" content="Understanding Correlation: Pearson, Spearman, and Kendall Explained – Dineshkumar M">
+<meta name="twitter:title" content="Understanding Correlation: Pearson, Spearman, and Kendall’s Tau – Dineshkumar M">
 <meta name="twitter:description" content="Correlation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in research, business, or applied analytics.">
-<meta name="twitter:image" content="https://dinesh-stat.github.io/blogs/images/understanding-correlation.png">
+<meta name="twitter:image" content="https://dinesh-stat.github.io/blogs/images/understanding-correlation.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image:alt" content="Illustration of a sloth at a computer comparing Pearson, Spearman and Kendall correlation on three screens.">
+<link rel="canonical" href="https://dinesh-stat.github.io/posts/understanding-correlation/">
+<meta property="og:url" content="https://dinesh-stat.github.io/posts/understanding-correlation/">
 </head>
 
 <body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -294,7 +296,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing"> 
-<span class="menu-text">See Profile</span></a>
+<span class="menu-text">CV</span></a>
   </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/dinesh-stat"> <i class="bi bi-github" role="img" aria-label="GitHub">
@@ -331,7 +333,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Understanding Correlation: Pearson, Spearman, and Kendall Explained</h1>
+<h1 class="title">Understanding Correlation: Pearson, Spearman, and Kendall’s Tau</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Statistics</div>
   </div>
@@ -369,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p class="blog-open"><a href="../../blogs/understanding-correlation.html">Open this post on its own page ↗</a></p>
-<iframe class="blog-frame" src="../../blogs/understanding-correlation.html" title="Understanding Correlation: Pearson, Spearman, and Kendall Explained" loading="eager" scrolling="no"></iframe>
+<iframe class="blog-frame" src="../../blogs/understanding-correlation.html" title="Understanding Correlation: Pearson, Spearman, and Kendall’s Tau" loading="eager" scrolling="no"></iframe>
 
 
 

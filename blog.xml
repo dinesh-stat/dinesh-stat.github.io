@@ -19,7 +19,7 @@
 <generator>quarto-1.11.9</generator>
 <lastBuildDate>Sat, 21 Mar 2026 18:30:00 GMT</lastBuildDate>
 <item>
-  <title>Understanding Correlation: Pearson, Spearman, and Kendall Explained</title>
+  <title>Understanding Correlation: Pearson, Spearman, and Kendall’s Tau</title>
   <dc:creator>Dineshkumar M</dc:creator>
   <link>https://dinesh-stat.github.io/posts/understanding-correlation/</link>
   <description><![CDATA[ 
@@ -29,7 +29,7 @@
 
 
 <p class="blog-open"><a href="../../blogs/understanding-correlation.html">Open this post on its own page ↗</a></p>
-<iframe class="blog-frame" src="../../blogs/understanding-correlation.html" title="Understanding Correlation: Pearson, Spearman, and Kendall Explained" loading="eager" scrolling="no"></iframe>
+<iframe class="blog-frame" src="../../blogs/understanding-correlation.html" title="Understanding Correlation: Pearson, Spearman, and Kendall’s Tau" loading="eager" scrolling="no"></iframe>
 
 
 
@@ -37,7 +37,7 @@
   <category>Statistics</category>
   <guid>https://dinesh-stat.github.io/posts/understanding-correlation/</guid>
   <pubDate>Sat, 21 Mar 2026 18:30:00 GMT</pubDate>
-  <media:content url="https://dinesh-stat.github.io/blogs/images/understanding-correlation.png" medium="image" type="image/png" height="144" width="144"/>
+  <media:content url="https://dinesh-stat.github.io/blogs/images/understanding-correlation.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 <item>
   <title>Survival Analysis: Understanding and Visualizing Censoring</title>
@@ -59,7 +59,7 @@
   <category>Survival analysis</category>
   <guid>https://dinesh-stat.github.io/posts/survival-analysis-censoring/</guid>
   <pubDate>Sat, 14 Mar 2026 18:30:00 GMT</pubDate>
-  <media:content url="https://dinesh-stat.github.io/blogs/images/survival-analysis-censoring.png" medium="image" type="image/png" height="144" width="144"/>
+  <media:content url="https://dinesh-stat.github.io/blogs/images/survival-analysis-censoring.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 <item>
   <title>Propensity Score Matching and Weighting Tutorial</title>
@@ -81,8 +81,8 @@
   <category>Causal inference</category>
   <category>Survival analysis</category>
   <guid>https://dinesh-stat.github.io/posts/propensity-score-matching-and-weighting/</guid>
-  <pubDate>Sat, 28 Feb 2026 18:30:00 GMT</pubDate>
-  <media:content url="https://dinesh-stat.github.io/blogs/images/propensity-score-matching-and-weighting.png" medium="image" type="image/png" height="78" width="144"/>
+  <pubDate>Sat, 22 Nov 2025 18:30:00 GMT</pubDate>
+  <media:content url="https://dinesh-stat.github.io/blogs/images/propensity-score-matching-and-weighting.jpg" medium="image" type="image/jpeg" height="79" width="144"/>
 </item>
 </channel>
 </rss>
