@@ -257,6 +257,3 @@ body {
 .project-links { margin: 0.5rem 0 1.5rem; }
 // Project/post card images: show whole plots, not cropped.
 .quarto-grid-item.card .card-img-top img[src$="km-curves.png"] { object-fit: contain; background: #ffffff; }
-
-// Home page: the hero holds the page's <h1>, so hide Quarto's own title header.
-main:has(.hero) > #title-block-header { display: none; }

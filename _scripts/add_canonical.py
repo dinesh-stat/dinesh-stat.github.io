@@ -1,9 +1,15 @@
-"""Add <link rel="canonical"> and og:url to every page in _site.
+"""Search and sharing fixes applied to _site after every render.
 
-Runs after each `quarto render` (see `post-render` in _quarto.yml).
-The raw blog files in blogs/*.html get a canonical tag pointing to their
-post page (posts/<slug>/), so search engines index the post page instead
-of the bare copy. Pages that already have a canonical tag are left alone.
+Runs after each `quarto render` (see `post-render` in _quarto.yml):
+- adds <link rel="canonical">, og:url and og:type to every page
+  (og:type "article" for posts and projects, "website" otherwise);
+- gives the raw blog files in blogs/*.html a canonical tag pointing to
+  their post page (posts/<slug>/), so search engines index that page;
+- removes Quarto's own title headers from the home page, whose hero
+  already holds the page's only <h1>;
+- rewrites sitemap.xml so its addresses match the canonical ones
+  (".../" instead of ".../index.html").
+Pages that already have a canonical tag are left alone.
 """
 import json
 import pathlib
@@ -44,7 +50,20 @@ for path in SITE.rglob("*.html"):
     tags = f'<link rel="canonical" href="{url}">\n'
     if rel not in blog_pages and 'property="og:url"' not in html:
         tags += f'<meta property="og:url" content="{url}">\n'
+    if rel not in blog_pages and 'property="og:type"' not in html:
+        kind = "article" if re.match(r"(posts|projects)/[^/]+/index\.html$", rel) else "website"
+        tags += f'<meta property="og:type" content="{kind}">\n'
+    if 'class="hero"' in html:
+        html = re.sub(r'<header id="title-block-header"[^>]*>.*?</header>\s*', "", html, flags=re.S)
     html = html.replace("</head>", tags + "</head>", 1)
     path.write_text(html, encoding="utf-8", newline="")
     changed += 1
 print(f"[canonical] tagged {changed} pages")
+
+sitemap = SITE / "sitemap.xml"
+if sitemap.is_file():
+    xml = sitemap.read_text(encoding="utf-8")
+    fixed = re.sub(r"(<loc>[^<]*/)index\.html(</loc>)", r"\1\2", xml)
+    if fixed != xml:
+        sitemap.write_text(fixed, encoding="utf-8", newline="")
+        print("[canonical] sitemap addresses now match the canonical ones")
