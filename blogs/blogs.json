@@ -1,13 +1,13 @@
 [
   {
     "slug": "understanding-correlation",
-    "title": "Understanding Correlation: Pearson, Spearman, and Kendall Explained",
+    "title": "Understanding Correlation: Pearson, Spearman, and Kendall’s Tau",
     "date": "2026-03-22",
     "description": "Correlation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in research, business, or applied analytics.",
     "categories": ["Statistics"],
     "type": "rpubs",
     "file": "understanding-correlation.html",
-    "image": "images/understanding-correlation.png",
+    "image": "images/understanding-correlation.jpg",
     "image_alt": "Illustration of a sloth at a computer comparing Pearson, Spearman and Kendall correlation on three screens."
   },
   {
@@ -18,7 +18,7 @@
     "categories": ["Statistics", "Survival analysis"],
     "type": "rpubs",
     "file": "survival-analysis-censoring.html",
-    "image": "images/survival-analysis-censoring.png",
+    "image": "images/survival-analysis-censoring.jpg",
     "image_alt": "Illustration of a sloth at a computer showing types of censoring and a Kaplan-Meier survival curve."
   },
   {
@@ -29,18 +29,18 @@
     "categories": ["R"],
     "type": "html",
     "file": "the-three-dots-in-r.html",
-    "image": "images/the-three-dots-in-r.png",
+    "image": "images/the-three-dots-in-r.jpg",
     "image_alt": "Illustration of R code using the ellipsis (...) in function arguments."
   },
   {
     "slug": "propensity-score-matching-and-weighting",
     "title": "Propensity Score Matching and Weighting Tutorial",
-    "date": "2026-03-01",
+    "date": "2025-11-23",
     "description": "Randomization is rare in Real-World Evidence (RWE), so treatment groups are often biased at baseline. This tutorial shows how to adjust observational data using PSM (MatchIt) and IPTW (WeightIt), evaluate balance with cobalt, and run Cox and Kaplan–Meier survival analyses. Fully reproducible and designed for RWE workflows.",
     "categories": ["Statistics", "Causal inference", "Survival analysis"],
     "type": "rpubs",
     "file": "propensity-score-matching-and-weighting.html",
-    "image": "images/propensity-score-matching-and-weighting.png",
+    "image": "images/propensity-score-matching-and-weighting.jpg",
     "image_alt": "Illustration titled PSM Knowledge Pavilion, a hall about propensity score methods."
   }
 ]

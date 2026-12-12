@@ -3,7 +3,11 @@ title-prefix: ""
 pagetitle: "Dineshkumar M | RWE Data Scientist"
 description: "Dineshkumar M is a Data Scientist in real-world evidence (RWE), statistical programmer and statistician in Chennai, India. Survival analysis, cohort construction and reproducible R workflows."
 page-layout: full
+title: "Dineshkumar M"
+title-block-style: none
 title-block-banner: false
+image: assets/social-card.png
+image-alt: "Card reading Dineshkumar M, RWE Data Scientist, Statistical Programmer and Statistician."
 include-after-body:
   - _includes/blog-frame.html
   - _includes/hero-canvas.html
@@ -41,7 +45,7 @@ listing:
 
 ::: {.hero-text}
 ```{=html}
-<div class="hero-name" role="heading" aria-level="1">Dineshkumar M</div>
+<h1 class="hero-name">Dineshkumar M</h1>
 ```
 
 [Data Scientist (RWE) · Statistical Programmer · Statistician]{.hero-role}
@@ -71,7 +75,7 @@ and data-driven decision making.
 :::
 
 ::: {.hero-actions}
-[See Profile](https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing){.btn-solid}
+[CV](https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing){.btn-solid}
 [LinkedIn](https://www.linkedin.com/in/m-dineshkumar/){.btn-outline}
 :::
 :::

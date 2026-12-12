@@ -4,7 +4,7 @@ title: "Survival Analysis: Understanding and Visualizing Censoring"
 date: "2026-03-15"
 description: "A comprehensive guide to understanding and visualizing censored data in survival analysis. Learn how to handle incomplete time-to-event data, plot patient journeys using ggplot2, and identify informative censoring."
 categories: ["Statistics", "Survival analysis"]
-image: "../../blogs/images/survival-analysis-censoring.png"
+image: "../../blogs/images/survival-analysis-censoring.jpg"
 image-alt: "Illustration of a sloth at a computer showing types of censoring and a Kaplan-Meier survival curve."
 page-layout: full
 title-block-banner: false
