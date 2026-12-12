@@ -20,38 +20,69 @@
 <lastBuildDate>Sat, 21 Mar 2026 18:30:00 GMT</lastBuildDate>
 <item>
   <title>Understanding Correlation: Pearson, Spearman, and Kendall Explained</title>
-  <link>https://dinesh-stat.github.io/</link>
-  <description>Correlation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in research, business, or applied analytics.</description>
+  <dc:creator>Dineshkumar M</dc:creator>
+  <link>https://dinesh-stat.github.io/posts/understanding-correlation/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p class="blog-open"><a href="../../blogs/understanding-correlation.html">Open this post on its own page ↗</a></p>
+<iframe class="blog-frame" src="../../blogs/understanding-correlation.html" title="Understanding Correlation: Pearson, Spearman, and Kendall Explained" loading="eager" scrolling="no"></iframe>
+
+
+
+ ]]></description>
   <category>Statistics</category>
-  <guid>https://dinesh-stat.github.io/</guid>
+  <guid>https://dinesh-stat.github.io/posts/understanding-correlation/</guid>
   <pubDate>Sat, 21 Mar 2026 18:30:00 GMT</pubDate>
+  <media:content url="https://dinesh-stat.github.io/blogs/images/understanding-correlation.png" medium="image" type="image/png" height="144" width="144"/>
 </item>
 <item>
   <title>Survival Analysis: Understanding and Visualizing Censoring</title>
-  <link>https://dinesh-stat.github.io/</link>
-  <description>A comprehensive guide to understanding and visualizing censored data in survival analysis. Learn how to handle incomplete time-to-event data, plot patient journeys using ggplot2, and identify informative censoring.</description>
+  <dc:creator>Dineshkumar M</dc:creator>
+  <link>https://dinesh-stat.github.io/posts/survival-analysis-censoring/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p class="blog-open"><a href="../../blogs/survival-analysis-censoring.html">Open this post on its own page ↗</a></p>
+<iframe class="blog-frame" src="../../blogs/survival-analysis-censoring.html" title="Survival Analysis: Understanding and Visualizing Censoring" loading="eager" scrolling="no"></iframe>
+
+
+
+ ]]></description>
   <category>Statistics</category>
   <category>Survival analysis</category>
-  <guid>https://dinesh-stat.github.io/</guid>
+  <guid>https://dinesh-stat.github.io/posts/survival-analysis-censoring/</guid>
   <pubDate>Sat, 14 Mar 2026 18:30:00 GMT</pubDate>
-</item>
-<item>
-  <title>The Three Dots (...) in R</title>
-  <link>https://dinesh-stat.github.io/</link>
-  <description>Learn how the ... (ellipsis) works in R, why it powers flexible functions like apply() and plot(), and how to use it properly in your own statistical programming workflows.</description>
-  <category>R</category>
-  <guid>https://dinesh-stat.github.io/</guid>
-  <pubDate>Sat, 28 Feb 2026 18:30:00 GMT</pubDate>
+  <media:content url="https://dinesh-stat.github.io/blogs/images/survival-analysis-censoring.png" medium="image" type="image/png" height="144" width="144"/>
 </item>
 <item>
   <title>Propensity Score Matching and Weighting Tutorial</title>
-  <link>https://dinesh-stat.github.io/</link>
-  <description>Randomization is rare in Real-World Evidence (RWE), so treatment groups are often biased at baseline. This tutorial shows how to adjust observational data using PSM (MatchIt) and IPTW (WeightIt), evaluate balance with cobalt, and run Cox and Kaplan–Meier survival analyses. Fully reproducible and designed for RWE workflows.</description>
+  <dc:creator>Dineshkumar M</dc:creator>
+  <link>https://dinesh-stat.github.io/posts/propensity-score-matching-and-weighting/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p class="blog-open"><a href="../../blogs/propensity-score-matching-and-weighting.html">Open this post on its own page ↗</a></p>
+<iframe class="blog-frame" src="../../blogs/propensity-score-matching-and-weighting.html" title="Propensity Score Matching and Weighting Tutorial" loading="eager" scrolling="no"></iframe>
+
+
+
+ ]]></description>
   <category>Statistics</category>
   <category>Causal inference</category>
   <category>Survival analysis</category>
-  <guid>https://dinesh-stat.github.io/</guid>
+  <guid>https://dinesh-stat.github.io/posts/propensity-score-matching-and-weighting/</guid>
   <pubDate>Sat, 28 Feb 2026 18:30:00 GMT</pubDate>
+  <media:content url="https://dinesh-stat.github.io/blogs/images/propensity-score-matching-and-weighting.png" medium="image" type="image/png" height="78" width="144"/>
 </item>
 </channel>
 </rss>

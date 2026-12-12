@@ -1,10 +1,18 @@
 [
   {
-    "listing": "/index.html",
-    "items": []
+    "listing": "/blog.html",
+    "items": [
+      "/posts/understanding-correlation/index.html",
+      "/posts/survival-analysis-censoring/index.html",
+      "/posts/propensity-score-matching-and-weighting/index.html"
+    ]
   },
   {
-    "listing": "/blog.html",
-    "items": []
+    "listing": "/index.html",
+    "items": [
+      "/posts/understanding-correlation/index.html",
+      "/posts/survival-analysis-censoring/index.html",
+      "/posts/propensity-score-matching-and-weighting/index.html"
+    ]
   }
 ]
