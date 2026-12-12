@@ -10,7 +10,6 @@ project:
     - "*.qmd"
     - "!_templates/"
     - "!README.md"
-    - "!projects.qmd"   # remove this line when the first project is added
 
 execute:
   freeze: auto
@@ -35,9 +34,8 @@ website:
     left:
       - href: blog.qmd
         text: Blogs
-      # Uncomment once the first project is in projects/:
-      # - href: projects.qmd
-      #   text: Projects
+      - href: projects.qmd
+        text: Projects
     right:
       - text: "See Profile"
         href: https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing

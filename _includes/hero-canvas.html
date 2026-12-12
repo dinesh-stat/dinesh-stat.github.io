@@ -1,0 +1,102 @@
+<script>
+// Animated background for the home page hero: grid, stepped
+// Kaplan-Meier-style curves, censoring marks and a trend line.
+// Draws one still frame for visitors who prefer reduced motion,
+// and pauses while the hero is off screen.
+(function () {
+  var canvas = document.querySelector(".hero-canvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t = 0, raf = 0, visible = true, W = 0, H = 0;
+
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    W = canvas.offsetWidth; H = canvas.offsetHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (still || !raf) draw();
+  }
+
+  var curves = [
+    { base: 0.28, drop: 0.18, steps: 14, color: "rgba(160,160,190,0.22)", lw: 1.5 },
+    { base: 0.42, drop: 0.16, steps: 10, color: "rgba(140,140,170,0.16)", lw: 1.2 },
+    { base: 0.60, drop: 0.14, steps: 16, color: "rgba(120,120,160,0.13)", lw: 1 }
+  ];
+  var dots = [
+    [0.12, 0.24], [0.22, 0.31], [0.35, 0.22], [0.48, 0.38],
+    [0.58, 0.30], [0.68, 0.44], [0.80, 0.36], [0.90, 0.50],
+    [0.28, 0.55], [0.42, 0.62], [0.72, 0.58], [0.15, 0.68]
+  ];
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // grid
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(180,180,200,0.07)";
+    for (var x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (var y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    // stepped survival curves
+    curves.forEach(function (c) {
+      ctx.beginPath();
+      ctx.strokeStyle = c.color;
+      ctx.lineWidth = c.lw;
+      var stepW = W / c.steps, cy = c.base * H;
+      ctx.moveTo(0, cy);
+      for (var s = 0; s < c.steps; s++) {
+        var x2 = (s + 1) * stepW;
+        ctx.lineTo(x2, cy);
+        cy = Math.min(H * 0.92, cy + (c.drop / c.steps) * H * (0.8 + 0.4 * Math.sin(t + s)));
+        ctx.lineTo(x2, cy);
+      }
+      ctx.stroke();
+    });
+
+    // censoring dots with tick marks
+    dots.forEach(function (p) {
+      var px = p[0] * W, py = p[1] * H + 3 * Math.sin(t * 0.5 + p[0] * 8);
+      ctx.beginPath();
+      ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(160,160,190,0.20)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(px - 3, py - 4); ctx.lineTo(px + 3, py - 4);
+      ctx.strokeStyle = "rgba(160,160,190,0.18)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+
+    // regression trend line
+    ctx.beginPath();
+    ctx.strokeStyle = "rgba(150,150,185,0.12)";
+    ctx.lineWidth = 1.5;
+    for (var px = 0; px < W; px += 4) {
+      var n = px / W, py = H * (0.75 - 0.3 * n + 0.03 * Math.sin(n * 12 + t));
+      if (px === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+
+  function loop() {
+    draw();
+    t += 0.006;
+    raf = visible ? requestAnimationFrame(loop) : 0;
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  if (still) return;
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    }).observe(canvas);
+  }
+  raf = requestAnimationFrame(loop);
+})();
+</script>

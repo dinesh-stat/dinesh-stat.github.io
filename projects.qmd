@@ -1,16 +1,17 @@
 ---
 title: "Projects"
-description: "Case studies by Dineshkumar M in real-world evidence and survival analysis, built on public or synthetic data."
+description: "R packages and case studies by Dineshkumar M in real-world evidence, causal inference and survival analysis."
 listing:
   contents: "projects/*/index.qmd"
   sort: "date desc"
   type: grid
   categories: true
   fields: [image, title, description, categories]
-  image-height: 180px
+  grid-columns: 2
+  image-height: 260px
 page-layout: full
 title-block-banner: false
 ---
 
-Each project is built on public or synthetic data and follows the same
-outline: problem, data, method, result and code.
+R packages and analyses built on public or simulated data. Each page covers
+the problem, the data, the method, the result and the code.

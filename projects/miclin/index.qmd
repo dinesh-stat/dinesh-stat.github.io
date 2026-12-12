@@ -1,0 +1,93 @@
+---
+title: "miclin: Multiple Imputation for Causal Inference and Clinical Reporting"
+description: "An R package that takes a clinical cohort with missing data through multiple imputation, matching or weighting, survival models and Rubin's-rules pooling to publication tables."
+date: 2026-12-08
+categories: [R package, Multiple imputation, Causal inference, Survival analysis]
+featured: true
+image: km-curves.png
+image-alt: "Weighted Kaplan-Meier curves for treated and untreated patients with confidence bands and a number-at-risk table, pooled over five imputations."
+---
+
+::: {.project-links}
+[<i class="bi bi-github" aria-hidden="true"></i> Source on GitHub](https://github.com/dinesh-stat/miclin){.btn-solid}
+[<i class="bi bi-book" aria-hidden="true"></i> Documentation](https://dinesh-stat.github.io/miclin/){.btn-outline}
+:::
+
+## Problem
+
+Real-world clinical data almost always have missing covariates, and treatment
+groups are not randomised. A sound analysis has to impute the missing values,
+then match or weight patients *within each imputed dataset*, check balance,
+fit the outcome model, and pool the results with Rubin's rules. Doing this by
+hand across `mice`, `MatchIt`, `WeightIt`, `cobalt`, `survival` and
+`gtsummary` is long and easy to get wrong.
+
+## What miclin does
+
+miclin is a wrapper: the statistics are done by those established packages,
+and miclin adds the workflow, sensible defaults, pooling and reporting.
+
+- **Plan and impute:** diagnoses missingness, recommends the number of
+  imputations (White, Royston and Wood 2011; von Hippel 2020) and a method for
+  each variable with the reason, adds the Nelson-Aalen cumulative hazard to
+  survival imputation models (White and Royston 2009), and checks the result.
+- **Match and weight:** propensity-score matching or weighting within each
+  imputation (Leyrat et al. 2019), with balance and overlap checks.
+- **Outcome models:** Cox, Fine-Gray and generalized linear models,
+  Kaplan-Meier and cumulative incidence curves, RMST.
+- **Reporting:** every estimate pooled by Rubin's rules and returned as
+  `gtsummary` tables; sensitivity analyses and E-values.
+
+Every function also works on a complete data frame.
+
+## Data
+
+The examples use `miclin_cohort`, a **simulated** observational cohort of
+1,000 patients with a binary treatment, a survival outcome and missing
+covariates. No real patient data is used.
+
+## Example
+
+```r
+# install.packages("remotes")
+remotes::install_github("dinesh-stat/miclin")
+
+library(miclin)
+library(survival)
+
+imp <- mi_impute(miclin_cohort, treatment = "treated", time = "time",
+                 event = "event", id = "id", m_rule = "fixed", m = 5,
+                 seed = 2026)
+
+ps <- treated ~ age + sex + bmi + diabetes + stage + smoking + egfr + crp
+w  <- mi_weight(imp, ps, estimand = "ATE")
+
+tbl_balance(mi_balance(w))          # balance, pooled over imputations
+tbl_cox_compare(
+  Crude        = mi_cox(imp, Surv(time, event) ~ treated),
+  `IPTW (ATE)` = mi_cox(w,   Surv(time, event) ~ treated)
+)
+```
+
+## Result
+
+After inverse probability of treatment weighting, every covariate has an
+absolute standardized mean difference below 0.1 in all five imputations.
+
+![Love plot of absolute standardized mean differences before and after weighting. Before adjustment several covariates, such as age and cancer stage, are above 0.3; after weighting all are close to zero, well below the 0.1 threshold.](love-plot.png){fig-alt="Love plot of absolute standardized mean differences before and after weighting. Before adjustment several covariates, such as age and cancer stage, are above 0.3; after weighting all are close to zero, well below the 0.1 threshold."}
+
+| Analysis   | Hazard ratio | 95% CI     | p-value |
+|:-----------|:------------:|:----------:|:-------:|
+| Crude      | 0.83         | 0.70, 0.97 | 0.023   |
+| IPTW (ATE) | 0.78         | 0.66, 0.93 | 0.005   |
+
+: Treatment hazard ratios pooled over five imputations with Rubin's rules (simulated data).
+
+![Weighted Kaplan-Meier curves for untreated (0) and treated (1) patients with confidence bands and a number-at-risk table, pooled over five imputations.](km-curves.png){fig-alt="Weighted Kaplan-Meier curves for untreated (0) and treated (1) patients with confidence bands and a number-at-risk table, pooled over five imputations."}
+
+## Code
+
+Source, tests and vignettes:
+[github.com/dinesh-stat/miclin](https://github.com/dinesh-stat/miclin).
+Full reference and articles:
+[dinesh-stat.github.io/miclin](https://dinesh-stat.github.io/miclin/).

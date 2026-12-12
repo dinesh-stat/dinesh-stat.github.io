@@ -4,6 +4,9 @@ pagetitle: "Dineshkumar M | RWE Data Scientist"
 description: "Dineshkumar M is a Data Scientist in real-world evidence (RWE), statistical programmer and statistician in Chennai, India. Survival analysis, cohort construction and reproducible R workflows."
 page-layout: full
 title-block-banner: false
+include-after-body:
+  - _includes/blog-frame.html
+  - _includes/hero-canvas.html
 listing:
   - id: latest-posts
     contents:
@@ -19,18 +22,23 @@ listing:
     sort-ui: false
     filter-ui: false
     image-placeholder: assets/social-card.png
-  # Uncomment once projects/ holds at least one project, and uncomment
-  # the "Featured projects" section in the page body below.
-  # - id: featured-projects
-  #   contents: "projects/*/index.qmd"
-  #   type: grid
-  #   max-items: 3
-  #   include:
-  #     featured: true
-  #   fields: [title, description, categories]
+  - id: featured-projects
+    contents: "projects/*/index.qmd"
+    type: grid
+    grid-columns: 2
+    image-height: 260px
+    max-items: 4
+    sort: "date desc"
+    include:
+      featured: true
+    fields: [image, title, description, categories]
 ---
 
 ::: {.hero}
+```{=html}
+<canvas class="hero-canvas" aria-hidden="true"></canvas>
+```
+
 ::: {.hero-text}
 ```{=html}
 <div class="hero-name" role="heading" aria-level="1">Dineshkumar M</div>
@@ -100,14 +108,16 @@ Add one block per job, newest first. Keep 2-3 points per job.
 :::
 -->
 
-<!--
-## Featured projects
+```{=html}
+<div class="section-head">
+  <span class="eyebrow">Featured projects</span>
+  <h2 class="section-title">What I build</h2>
+  <a class="section-more" href="projects.html">See all projects ↗</a>
+</div>
+```
 
 ::: {#featured-projects}
 :::
-
-[All projects →](projects.qmd){.section-more}
--->
 
 ```{=html}
 <div class="section-head">
