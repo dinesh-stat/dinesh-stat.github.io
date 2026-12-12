@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Dineshkumar M</title>
+<link>https://dinesh-stat.github.io/blog.html</link>
+<atom:link href="https://dinesh-stat.github.io/blog.xml" rel="self" type="application/rss+xml"/>
+<description>Posts by Dineshkumar M on statistics, survival analysis, causal inference and R.</description>
+<image>
+<url>https://dinesh-stat.github.io/assets/social-card.png</url>
+<title>Dineshkumar M</title>
+<link>https://dinesh-stat.github.io/blog.html</link>
+<height>76</height>
+<width>144</width>
+</image>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Sat, 21 Mar 2026 18:30:00 GMT</lastBuildDate>
+<item>
+  <title>Understanding Correlation: Pearson, Spearman, and Kendall Explained</title>
+  <link>https://dinesh-stat.github.io/</link>
+  <description>Correlation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in research, business, or applied analytics.</description>
+  <category>Statistics</category>
+  <guid>https://dinesh-stat.github.io/</guid>
+  <pubDate>Sat, 21 Mar 2026 18:30:00 GMT</pubDate>
+</item>
+<item>
+  <title>Survival Analysis: Understanding and Visualizing Censoring</title>
+  <link>https://dinesh-stat.github.io/</link>
+  <description>A comprehensive guide to understanding and visualizing censored data in survival analysis. Learn how to handle incomplete time-to-event data, plot patient journeys using ggplot2, and identify informative censoring.</description>
+  <category>Statistics</category>
+  <category>Survival analysis</category>
+  <guid>https://dinesh-stat.github.io/</guid>
+  <pubDate>Sat, 14 Mar 2026 18:30:00 GMT</pubDate>
+</item>
+<item>
+  <title>The Three Dots (...) in R</title>
+  <link>https://dinesh-stat.github.io/</link>
+  <description>Learn how the ... (ellipsis) works in R, why it powers flexible functions like apply() and plot(), and how to use it properly in your own statistical programming workflows.</description>
+  <category>R</category>
+  <guid>https://dinesh-stat.github.io/</guid>
+  <pubDate>Sat, 28 Feb 2026 18:30:00 GMT</pubDate>
+</item>
+<item>
+  <title>Propensity Score Matching and Weighting Tutorial</title>
+  <link>https://dinesh-stat.github.io/</link>
+  <description>Randomization is rare in Real-World Evidence (RWE), so treatment groups are often biased at baseline. This tutorial shows how to adjust observational data using PSM (MatchIt) and IPTW (WeightIt), evaluate balance with cobalt, and run Cox and Kaplan–Meier survival analyses. Fully reproducible and designed for RWE workflows.</description>
+  <category>Statistics</category>
+  <category>Causal inference</category>
+  <category>Survival analysis</category>
+  <guid>https://dinesh-stat.github.io/</guid>
+  <pubDate>Sat, 28 Feb 2026 18:30:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

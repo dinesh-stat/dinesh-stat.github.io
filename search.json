@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Dineshkumar M",
+    "section": "",
+    "text": "Data Scientist (RWE) · Statistical Programmer · Statistician\nI have 3+ years of experience in real-world evidence, based in Chennai, India. I work with healthcare and clinical data: building cohorts, fitting statistical models, running survival analyses and producing reports, all in reproducible R workflows.\n\n Email  LinkedIn  GitHub  RPubs  Resume"
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Dineshkumar M",
+    "section": "Skills",
+    "text": "Skills\n\n\nProgramming\n\nR\nSQL\nSAS\n\n\n\nStatistical methods\n\nSurvival analysis\nCox models\nCompeting risks\nMultistate models\n\n\n\nData and standards\n\nReal-world data\nEHR/EMR\nSDTM\nTFLs"
+  },
+  {
+    "objectID": "index.html#latest-posts",
+    "href": "index.html#latest-posts",
+    "title": "Dineshkumar M",
+    "section": "Latest posts",
+    "text": "Latest posts\n\n\n\n\n\nUnderstanding Correlation: Pearson, Spearman, and Kendall Explained\n\n\n\nStatistics\n\n\n\n\nCorrelation is a fundamental concept in analysis that helps us understand how two variables move together. It is often one of the first steps when exploring data, whether in research, business, or applied analytics.\n\n\n\n\n\n\n22 Mar 2026\n\n\n\n\n\n\n\nSurvival Analysis: Understanding and Visualizing Censoring\n\n\n\nStatistics\n\nSurvival analysis\n\n\n\n\nA comprehensive guide to understanding and visualizing censored data in survival analysis. Learn how to handle incomplete time-to-event data, plot patient journeys using ggplot2, and identify informative censoring.\n\n\n\n\n\n\n15 Mar 2026\n\n\n\n\n\n\n\nThe Three Dots (…) in R\n\n\n\nR\n\n\n\n\nLearn how the … (ellipsis) works in R, why it powers flexible functions like apply() and plot(), and how to use it properly in your own statistical programming workflows.\n\n\n\n\n\n\n1 Mar 2026\n\n\n\n\n\nNo matching items\n\nAll posts →"
+  }
+]
