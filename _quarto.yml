@@ -70,7 +70,9 @@ format:
       dark: [darkly, styles/dark.scss, styles/custom.scss]
       light: [cosmo, styles/light.scss, styles/custom.scss]
     toc: false
-    include-in-header: _includes/fonts.html
+    include-in-header:
+      - _includes/fonts.html
+      - _includes/google-verification.html
     include-after-body: _includes/blog-frame.html
     smooth-scroll: false
     link-external-newwindow: false
