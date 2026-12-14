@@ -17,7 +17,30 @@
 <width>144</width>
 </image>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sat, 21 Mar 2026 18:30:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 16 Aug 2026 18:30:00 GMT</lastBuildDate>
+<item>
+  <title>Propensity Scores in Real-World Data</title>
+  <dc:creator>Dineshkumar M</dc:creator>
+  <link>https://dinesh-stat.github.io/posts/propensity-scores-real-world-data/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p class="blog-open"><a href="../../blogs/propensity-scores-real-world-data.html">Open this post on its own page ↗</a></p>
+<iframe class="blog-frame" src="../../blogs/propensity-scores-real-world-data.html" title="Propensity Scores in Real-World Data" loading="eager" scrolling="no"></iframe>
+
+
+
+ ]]></description>
+  <category>Causal inference</category>
+  <category>Survival analysis</category>
+  <category>RWE</category>
+  <guid>https://dinesh-stat.github.io/posts/propensity-scores-real-world-data/</guid>
+  <pubDate>Sun, 16 Aug 2026 18:30:00 GMT</pubDate>
+  <media:content url="https://dinesh-stat.github.io/blogs/images/propensity-scores-real-world-data.png" medium="image" type="image/png" height="62" width="144"/>
+</item>
 <item>
   <title>Understanding Correlation: Pearson, Spearman, and Kendall’s Tau</title>
   <dc:creator>Dineshkumar M</dc:creator>

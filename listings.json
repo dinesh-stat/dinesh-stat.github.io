@@ -1,19 +1,21 @@
 [
   {
-    "listing": "/blog.html",
-    "items": [
-      "/posts/understanding-correlation/index.html",
-      "/posts/survival-analysis-censoring/index.html",
-      "/posts/propensity-score-matching-and-weighting/index.html"
-    ]
-  },
-  {
     "listing": "/index.html",
     "items": [
+      "/posts/propensity-scores-real-world-data/index.html",
       "/posts/understanding-correlation/index.html",
       "/posts/survival-analysis-censoring/index.html",
       "/posts/propensity-score-matching-and-weighting/index.html",
       "/projects/miclin/index.html"
+    ]
+  },
+  {
+    "listing": "/blog.html",
+    "items": [
+      "/posts/propensity-scores-real-world-data/index.html",
+      "/posts/understanding-correlation/index.html",
+      "/posts/survival-analysis-censoring/index.html",
+      "/posts/propensity-score-matching-and-weighting/index.html"
     ]
   },
   {
