@@ -8,6 +8,8 @@ project:
   post-render:
     - _scripts/add_canonical.py
     - _scripts/theme_blogs.py
+    # Then removes scheduled posts' files until their date.
+    - _scripts/hide_future.py
   # Copy the blog HTML files and images into the site as they are.
   resources:
     - "blogs/**"

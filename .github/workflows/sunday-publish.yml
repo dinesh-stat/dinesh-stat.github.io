@@ -1,0 +1,36 @@
+# Rebuilds and republishes the site every Sunday, so posts in blogs/blogs.json
+# dated on or before that day go live. Posts are pre-rendered HTML, so no R is
+# needed here. Run it by hand from the Actions tab with "Run workflow".
+#
+# Note: this publishes what is on main. Push main before any local
+# `quarto publish`, or the next Sunday run will overwrite local-only changes.
+name: Sunday publish
+
+on:
+  schedule:
+    - cron: "30 0 * * 0"   # 00:30 UTC Sunday = 06:00 IST Sunday
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+      - uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

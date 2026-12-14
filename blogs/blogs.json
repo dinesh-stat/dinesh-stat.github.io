@@ -1,5 +1,64 @@
 [
   {
+    "slug": "target-trial-emulation-clone-censor-weight",
+    "title": "Target Trial Emulation with Clone-Censor-Weight",
+    "date": "2027-01-10",
+    "description": "Emulate the trial you would run: clone each patient into every strategy, censor at deviation and weight for selective censoring. Worked R example with a grace period and a bootstrap, on a simulated cohort where the drug has no effect.",
+    "categories": [
+      "Causal inference",
+      "Survival analysis",
+      "RWE"
+    ],
+    "type": "html",
+    "file": "target-trial-emulation-clone-censor-weight.html",
+    "image": "images/target-trial-emulation-clone-censor-weight.png",
+    "image_alt": "Weighted survival curves for the two emulated strategies, both following the true survival curve."
+  },
+  {
+    "slug": "e-values-unmeasured-confounding",
+    "title": "E-values and Unmeasured Confounding in Real-World Data",
+    "date": "2027-01-03",
+    "description": "How strong would a hidden confounder have to be to explain your result away? E-values, the bias factor and benchmarking against measured confounders, on a simulated cohort with a confounder we pretend not to have measured.",
+    "categories": [
+      "Causal inference",
+      "Sensitivity analysis",
+      "RWE"
+    ],
+    "type": "html",
+    "file": "e-values-unmeasured-confounding.html",
+    "image": "images/e-values-unmeasured-confounding.png",
+    "image_alt": "Bias plot showing the confounder strengths that could explain away the observed hazard ratio, with measured confounders below the curve."
+  },
+  {
+    "slug": "restricted-mean-survival-time",
+    "title": "Restricted Mean Survival Time in Real-World Data",
+    "date": "2026-12-27",
+    "description": "When hazards are not proportional a single hazard ratio misleads. Restricted mean survival time reports months gained over a chosen horizon; this post shows how to estimate it, choose tau, and report it, on a simulated cohort with crossing survival curves.",
+    "categories": [
+      "Survival analysis",
+      "RWE"
+    ],
+    "type": "html",
+    "file": "restricted-mean-survival-time.html",
+    "image": "images/restricted-mean-survival-time.png",
+    "image_alt": "Two crossing Kaplan–Meier curves for Drug A and Drug B."
+  },
+  {
+    "slug": "immortal-time-bias-real-world-data",
+    "title": "Immortal Time Bias in Real-World Data",
+    "date": "2026-12-20",
+    "description": "Why patients grouped by something that happens during follow-up look better than they are, and three fixes: time-dependent covariates, landmark analysis and left truncation for late entry. Simulated cohorts with a known truth and click-to-answer questions.",
+    "categories": [
+      "Causal inference",
+      "Survival analysis",
+      "RWE"
+    ],
+    "type": "html",
+    "file": "immortal-time-bias-real-world-data.html",
+    "image": "images/immortal-time-bias-real-world-data.png",
+    "image_alt": "Kaplan–Meier curves where patients who ever started maintenance appear to survive much longer, despite a drug with no effect."
+  },
+  {
     "slug": "propensity-scores-real-world-data",
     "title": "Propensity Scores in Real-World Data",
     "date": "2026-08-17",
