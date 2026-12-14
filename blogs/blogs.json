@@ -1,5 +1,16 @@
 [
   {
+    "slug": "propensity-scores-real-world-data",
+    "title": "Propensity Scores in Real-World Data",
+    "date": "2026-08-17",
+    "description": "Fit a propensity score, diagnose it with Love plots, overlap and effective sample size, and choose between models and between matching and weighting. Built on a simulated oncology cohort with a known true hazard ratio, with click-to-answer questions throughout.",
+    "categories": ["Causal inference", "Survival analysis", "RWE"],
+    "type": "html",
+    "file": "propensity-scores-real-world-data.html",
+    "image": "images/propensity-scores-real-world-data.png",
+    "image_alt": "Love plot showing absolute standardised mean differences for eight covariates before and after IPTW weighting."
+  },
+  {
     "slug": "understanding-correlation",
     "title": "Understanding Correlation: Pearson, Spearman, and Kendall’s Tau",
     "date": "2026-03-22",
