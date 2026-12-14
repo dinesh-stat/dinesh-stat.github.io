@@ -1,0 +1,197 @@
+/* Portfolio theme for blog posts.
+ *
+ * Added to every blogs/*.html file in _site by _scripts/theme_blogs.py, so a
+ * post rendered anywhere (RPubs, rwe-blogs, ...) takes on the site's look:
+ * monochrome, Geist / Geist Mono, square corners, light and dark.
+ * blog-theme.js sets html[data-theme] to follow the site's colour toggle.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap");
+
+:root {
+  --bt-bg: #ffffff;
+  --bt-fg: #0a0a0a;
+  --bt-muted: #52525b;
+  --bt-border: #e4e4e7;
+  --bt-surface: #f4f4f5;
+  --bt-code-bg: #fafafa;
+  --bt-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bt-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* syntax colours, light */
+  --bt-kw: #7c3aed; --bt-fu: #0f62fe; --bt-st: #15803d; --bt-dv: #b45309;
+  --bt-co: #71717a; --bt-ot: #be123c; --bt-at: #0e7490;
+}
+html[data-theme="dark"] {
+  --bt-bg: #0a0a0a;
+  --bt-fg: #f5f5f5;
+  --bt-muted: #a1a1aa;
+  --bt-border: #27272a;
+  --bt-surface: rgba(39, 39, 42, 0.5);
+  --bt-code-bg: #111113;
+  --bt-kw: #c4b5fd; --bt-fu: #93c5fd; --bt-st: #86efac; --bt-dv: #fcd34d;
+  --bt-co: #8b8b94; --bt-ot: #fda4af; --bt-at: #67e8f9;
+  color-scheme: dark;
+}
+
+/* Bootstrap variables, so components pick the theme up too. */
+html, body {
+  --bs-body-bg: var(--bt-bg);
+  --bs-body-color: var(--bt-fg);
+  --bs-emphasis-color: var(--bt-fg);
+  --bs-secondary-color: var(--bt-muted);
+  --bs-border-color: var(--bt-border);
+  --bs-link-color: var(--bt-fg);
+  --bs-link-hover-color: var(--bt-fg);
+  --bs-link-color-rgb: 10, 10, 10;
+  --bs-heading-color: var(--bt-fg);
+  --bs-code-color: var(--bt-fg);
+  --bs-table-color: var(--bt-fg);
+  --bs-table-bg: transparent;
+  --bs-border-radius: 0;
+}
+
+/* ---------- page ---------- */
+html, body {
+  background: var(--bt-bg) !important;
+  color: var(--bt-fg) !important;
+}
+body {
+  font-family: var(--bt-sans) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+/* Inside the portfolio frame, let the site's own background (and grid) show. */
+html.in-frame, html.in-frame body { background: transparent !important; }
+
+*, *::before, *::after { border-radius: 0 !important; }
+
+p, li, td, th, dd, dt, blockquote, figcaption, .callout, .callout-body,
+.concept-card, .ctype-card, .trunc-card, .pull-quote, .takeaway-box, .checklist {
+  font-family: var(--bt-sans) !important;
+  color: var(--bt-fg);
+}
+
+h1, h2, h3, h4, h5, h6, .title, .subtitle, .quarto-title-meta-heading,
+.card-title, .ctype-title, .trunc-title, .series-label, .tagline {
+  font-family: var(--bt-sans) !important;
+  font-weight: 600 !important;
+  color: var(--bt-fg) !important;
+  letter-spacing: -0.01em;
+}
+h2 { border-bottom: 1px solid var(--bt-border) !important; padding-bottom: 0.3rem; }
+.subtitle, .tagline { font-weight: 400 !important; color: var(--bt-muted) !important; }
+
+a, a:visited { color: var(--bt-fg) !important; text-underline-offset: 0.2em; }
+a:hover { opacity: 0.8; }
+
+hr { border-color: var(--bt-border) !important; opacity: 1; }
+
+/* Hide the post's own title block inside the frame: the site page shows it. */
+html.in-frame #title-block-header { display: none !important; }
+/* The site has its own colour toggle. */
+html.in-frame .quarto-color-scheme-toggle { display: none !important; }
+html.in-frame main.content { margin-top: 1.5rem !important; }
+
+/* ---------- table of contents ---------- */
+#TOC, nav[role="doc-toc"] { font-family: var(--bt-mono) !important; font-size: 0.8rem; }
+#TOC a, nav[role="doc-toc"] a { color: var(--bt-muted) !important; text-decoration: none; }
+#TOC a.active, nav[role="doc-toc"] a.active { color: var(--bt-fg) !important; border-left-color: var(--bt-fg) !important; }
+#toc-title, .toc-title { font-family: var(--bt-mono) !important; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; color: var(--bt-muted) !important; }
+#quarto-margin-sidebar, .sidebar { background: transparent !important; }
+
+/* ---------- code ---------- */
+code, pre, kbd, samp, .sourceCode, .cell-output pre {
+  font-family: var(--bt-mono) !important;
+}
+div.sourceCode, pre.sourceCode, .cell-output pre, pre {
+  background: var(--bt-code-bg) !important;
+  border: 1px solid var(--bt-border) !important;
+  color: var(--bt-fg) !important;
+}
+:not(pre) > code {
+  background: var(--bt-surface) !important;
+  color: var(--bt-fg) !important;
+  padding: 0.1em 0.3em;
+}
+pre code, div.sourceCode code { background: transparent !important; color: var(--bt-fg) !important; }
+details.code-fold summary, .code-fold summary {
+  font-family: var(--bt-mono) !important;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--bt-muted) !important;
+}
+code span.kw, code span.cf, code span.im { color: var(--bt-kw) !important; font-weight: 500; }
+code span.fu, code span.bu, code span.ex { color: var(--bt-fu) !important; }
+code span.st, code span.ch, code span.ss, code span.vs { color: var(--bt-st) !important; }
+code span.dv, code span.fl, code span.bn, code span.cn { color: var(--bt-dv) !important; }
+code span.co, code span.do, code span.an, code span.cv, code span.in { color: var(--bt-co) !important; font-style: italic; }
+code span.ot, code span.op, code span.sc { color: var(--bt-ot) !important; }
+code span.at, code span.va { color: var(--bt-at) !important; }
+code span.er, code span.al { color: var(--bt-ot) !important; }
+.code-copy-button, .code-copy-button > .bi { color: var(--bt-muted) !important; }
+
+/* ---------- tables ---------- */
+table, .table { color: var(--bt-fg) !important; border-color: var(--bt-border) !important; }
+table th, table td, .table > :not(caption) > * > * {
+  background: transparent !important;
+  color: var(--bt-fg) !important;
+  border-color: var(--bt-border) !important;
+  box-shadow: none !important;
+}
+table thead th { font-family: var(--bt-mono) !important; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+table caption, .table-caption, figcaption, .figure-caption, .quarto-float-caption {
+  color: var(--bt-muted) !important;
+  font-size: 0.85rem;
+}
+
+/* ---------- figures: plots stay on white, framed ---------- */
+figure img, .cell-output-display img, p > img {
+  background: #ffffff;
+  border: 1px solid var(--bt-border);
+}
+
+/* ---------- callouts ---------- */
+.callout {
+  background: var(--bt-surface) !important;
+  border: 1px solid var(--bt-border) !important;
+  border-left: 3px solid var(--bt-fg) !important;
+}
+.callout .callout-header, .callout-titled .callout-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--bt-border) !important;
+}
+.callout .callout-title-container, .callout summary {
+  font-family: var(--bt-mono) !important;
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--bt-fg) !important;
+}
+.callout .callout-icon::before { filter: grayscale(1); }
+
+/* ---------- cards and boxes used inside posts ---------- */
+.concept-card, .ctype-card, .trunc-card, .series-item, .takeaway-box,
+.checklist, .pull-quote, .quiz, [class*="quiz-"], .panel-tabset .nav, .card {
+  background: var(--bt-surface) !important;
+  border: 1px solid var(--bt-border) !important;
+  color: var(--bt-fg) !important;
+  box-shadow: none !important;
+}
+.concept-card:hover { transform: none !important; box-shadow: none !important; }
+.pull-quote { border-left: 3px solid var(--bt-fg) !important; font-style: italic; }
+html body .ctype-card[class], html body .trunc-card[class] {
+  border-top: 3px solid var(--bt-fg) !important;
+}
+html body .ctype-card[class] .ctype-title, html body .trunc-card[class] .trunc-label,
+html body .trunc-card[class] .trunc-title { color: var(--bt-fg) !important; }
+.trunc-label, .series-label, .ctype-emoji, .card-icon { color: var(--bt-muted) !important; }
+.series-item.active { border-color: var(--bt-fg) !important; }
+
+/* buttons (e.g. click-to-answer quiz options) */
+button, .btn {
+  font-family: var(--bt-sans) !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- title block, when the post is opened on its own ---------- */
+.quarto-title-meta-heading { font-family: var(--bt-mono) !important; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bt-muted) !important; }
+.quarto-title-meta-contents, .quarto-title-meta-contents a { color: var(--bt-fg) !important; }
+
+/* MathJax inherits the text colour */
+mjx-container { color: var(--bt-fg) !important; }

@@ -251,7 +251,7 @@ body {
   width: 100%;
   height: 85vh;           // replaced by the full post height once loaded
   border: 1px solid $border-color;
-  background: #ffffff;
+  background: transparent;  // posts are themed to match (blogs/theme/)
 }
 
 .project-links { margin: 0.5rem 0 1.5rem; }

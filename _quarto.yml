@@ -4,7 +4,10 @@ project:
   # Builds posts/<slug>/index.qmd from blogs/blogs.json before each render.
   pre-render: _scripts/build_blogs.py
   # Adds canonical and og:url tags to every page after rendering.
-  post-render: _scripts/add_canonical.py
+  # Then gives every blog post the site's theme (blogs/theme/).
+  post-render:
+    - _scripts/add_canonical.py
+    - _scripts/theme_blogs.py
   # Copy the blog HTML files and images into the site as they are.
   resources:
     - "blogs/**"
