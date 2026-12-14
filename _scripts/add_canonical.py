@@ -15,6 +15,8 @@ import json
 import pathlib
 import re
 
+from head_end import head_end
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "_site"
 site_url = re.search(r'site-url:\s*"?([^"\s]+)', (ROOT / "_quarto.yml").read_text(encoding="utf-8")).group(1).rstrip("/")
@@ -43,9 +45,13 @@ for path in SITE.rglob("*.html"):
     rel = path.relative_to(SITE).as_posix()
     if rel.startswith("site_libs/"):
         continue
-    html = path.read_text(encoding="utf-8")
-    if 'rel="canonical"' in html or "</head>" not in html:
+    # Work on the exact bytes: blog posts embed JavaScript libraries (e.g.
+    # Mermaid) with lone carriage returns and "</head>" inside strings.
+    data = path.read_bytes()
+    at = head_end(data)
+    if at < 0 or b'rel="canonical"' in data[:at]:
         continue
+    html = data.decode("utf-8")
     url = page_url(rel)
     tags = f'<link rel="canonical" href="{url}">\n'
     if rel not in blog_pages and 'property="og:url"' not in html:
@@ -55,8 +61,9 @@ for path in SITE.rglob("*.html"):
         tags += f'<meta property="og:type" content="{kind}">\n'
     if 'class="hero"' in html:
         html = re.sub(r'<header id="title-block-header"[^>]*>.*?</header>\s*', "", html, flags=re.S)
-    html = html.replace("</head>", tags + "</head>", 1)
-    path.write_text(html, encoding="utf-8", newline="")
+        data = html.encode("utf-8")
+        at = head_end(data)
+    path.write_bytes(data[:at] + tags.encode("utf-8") + data[at:])
     changed += 1
 print(f"[canonical] tagged {changed} pages")
 

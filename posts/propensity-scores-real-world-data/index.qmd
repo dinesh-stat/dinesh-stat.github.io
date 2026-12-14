@@ -6,6 +6,8 @@ description: "Fit a propensity score, diagnose it with Love plots, overlap and e
 categories: ["Causal inference", "Survival analysis", "RWE"]
 image: "../../blogs/images/propensity-scores-real-world-data.png"
 image-alt: "Love plot showing absolute standardised mean differences for eight covariates before and after IPTW weighting."
+aliases:
+  - "/posts/propensity-score-matching-and-weighting/index.html"
 page-layout: full
 title-block-banner: false
 toc: false
