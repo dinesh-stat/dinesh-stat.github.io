@@ -84,28 +84,5 @@
   <pubDate>Sat, 14 Mar 2026 18:30:00 GMT</pubDate>
   <media:content url="https://dinesh-stat.github.io/blogs/images/survival-analysis-censoring.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
-<item>
-  <title>Propensity Score Matching and Weighting Tutorial</title>
-  <dc:creator>Dineshkumar M</dc:creator>
-  <link>https://dinesh-stat.github.io/posts/propensity-score-matching-and-weighting/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<p class="blog-open"><a href="../../blogs/propensity-score-matching-and-weighting.html">Open this post on its own page ↗</a></p>
-<iframe class="blog-frame" src="../../blogs/propensity-score-matching-and-weighting.html" title="Propensity Score Matching and Weighting Tutorial" loading="eager" scrolling="no"></iframe>
-
-
-
- ]]></description>
-  <category>Statistics</category>
-  <category>Causal inference</category>
-  <category>Survival analysis</category>
-  <guid>https://dinesh-stat.github.io/posts/propensity-score-matching-and-weighting/</guid>
-  <pubDate>Sat, 22 Nov 2025 18:30:00 GMT</pubDate>
-  <media:content url="https://dinesh-stat.github.io/blogs/images/propensity-score-matching-and-weighting.jpg" medium="image" type="image/jpeg" height="79" width="144"/>
-</item>
 </channel>
 </rss>
