@@ -19,6 +19,9 @@
   /* syntax colours, light */
   --bt-kw: #7c3aed; --bt-fu: #0f62fe; --bt-st: #15803d; --bt-dv: #b45309;
   --bt-co: #71717a; --bt-ot: #be123c; --bt-at: #0e7490;
+  /* right / wrong answers in click-to-answer quizzes */
+  --bt-ok: #15803d; --bt-ok-bg: #f0fdf4; --bt-ok-fg: #14532d;
+  --bt-bad: #b91c1c; --bt-bad-bg: #fef2f2; --bt-bad-fg: #7f1d1d;
 }
 html[data-theme="dark"] {
   --bt-bg: #0a0a0a;
@@ -29,6 +32,8 @@ html[data-theme="dark"] {
   --bt-code-bg: #111113;
   --bt-kw: #c4b5fd; --bt-fu: #93c5fd; --bt-st: #86efac; --bt-dv: #fcd34d;
   --bt-co: #8b8b94; --bt-ot: #fda4af; --bt-at: #67e8f9;
+  --bt-ok: #4ade80; --bt-ok-bg: rgba(34, 197, 94, 0.12); --bt-ok-fg: #bbf7d0;
+  --bt-bad: #f87171; --bt-bad-bg: rgba(239, 68, 68, 0.12); --bt-bad-fg: #fecaca;
   color-scheme: dark;
 }
 
@@ -167,7 +172,7 @@ figure img, .cell-output-display img, p > img {
 
 /* ---------- cards and boxes used inside posts ---------- */
 .concept-card, .ctype-card, .trunc-card, .series-item, .takeaway-box,
-.checklist, .pull-quote, .quiz, [class*="quiz-"], .panel-tabset .nav, .card {
+.checklist, .pull-quote, .panel-tabset .nav, .card {
   background: var(--bt-surface) !important;
   border: 1px solid var(--bt-border) !important;
   color: var(--bt-fg) !important;
@@ -183,6 +188,58 @@ html body .trunc-card[class] .trunc-title { color: var(--bt-fg) !important; }
 .trunc-label, .series-label, .ctype-emoji, .card-icon { color: var(--bt-muted) !important; }
 .series-item.active { border-color: var(--bt-fg) !important; }
 
+/* ---------- click-to-answer quizzes ---------- */
+html body .quiz {
+  background: var(--bt-surface) !important;
+  border: 1px solid var(--bt-border) !important;
+  border-left: 3px solid var(--bt-fg) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--bt-fg) !important;
+}
+html body .quiz .quiz-tag {
+  background: var(--bt-fg) !important; color: var(--bt-bg) !important;
+  border: 0 !important; border-radius: 0 !important;
+  font-family: var(--bt-mono) !important; font-weight: 500 !important;
+}
+html body .quiz .quiz-q {
+  background: none !important; border: 0 !important; padding: 0 !important;
+  color: var(--bt-fg) !important;
+}
+html body .quiz .quiz-opt {
+  background: var(--bt-bg) !important; color: var(--bt-fg) !important;
+  border: 1px solid var(--bt-border) !important; border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body .quiz .quiz-opt:hover { border-color: var(--bt-fg) !important; }
+html body .quiz .quiz-key {
+  color: var(--bt-fg) !important; font-family: var(--bt-mono) !important;
+  background: none !important; border: 0 !important;
+}
+html body .quiz .quiz-opt.picked.right {
+  background: var(--bt-ok-bg) !important; border-color: var(--bt-ok) !important;
+  box-shadow: inset 0 0 0 1px var(--bt-ok) !important;
+}
+html body .quiz .quiz-opt.picked.wrong {
+  background: var(--bt-bad-bg) !important; border-color: var(--bt-bad) !important;
+  box-shadow: inset 0 0 0 1px var(--bt-bad) !important;
+}
+html body .quiz .quiz-opt.picked.right .quiz-key { color: var(--bt-ok) !important; }
+html body .quiz .quiz-opt.picked.wrong .quiz-key { color: var(--bt-bad) !important; }
+html body .quiz .quiz-fb { border: 0 !important; border-radius: 0 !important; }
+html body .quiz .quiz-fb.fb-right {
+  background: var(--bt-ok-bg) !important; color: var(--bt-ok-fg) !important;
+  border-left: 3px solid var(--bt-ok) !important;
+}
+html body .quiz .quiz-fb.fb-wrong {
+  background: var(--bt-bad-bg) !important; color: var(--bt-bad-fg) !important;
+  border-left: 3px solid var(--bt-bad) !important;
+}
+html body .quiz .quiz-hint {
+  background: none !important; border: 0 !important; padding: 0 !important;
+  color: var(--bt-muted) !important;
+}
+
 /* buttons (e.g. click-to-answer quiz options) */
 button, .btn {
   font-family: var(--bt-sans) !important;
@@ -195,3 +252,13 @@ button, .btn {
 
 /* MathJax inherits the text colour */
 mjx-container { color: var(--bt-fg) !important; }
+
+/* Mermaid diagrams: arrow labels sit on the page colour, readable in dark mode */
+html[data-theme="dark"] svg .edgeLabel,
+html[data-theme="dark"] svg .edgeLabel p,
+html[data-theme="dark"] svg .edgeLabel span,
+html[data-theme="dark"] svg .labelBkg {
+  background-color: var(--bt-bg) !important;
+  color: var(--bt-fg) !important;
+}
+html[data-theme="dark"] svg .edgeLabel rect { fill: var(--bt-bg) !important; opacity: 1 !important; }
