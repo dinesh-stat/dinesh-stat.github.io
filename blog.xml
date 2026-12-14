@@ -17,7 +17,7 @@
 <width>144</width>
 </image>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Sun, 16 Aug 2026 18:30:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 17 Aug 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Propensity Scores in Real-World Data</title>
   <dc:creator>Dineshkumar M</dc:creator>
@@ -38,7 +38,7 @@
   <category>Survival analysis</category>
   <category>RWE</category>
   <guid>https://dinesh-stat.github.io/posts/propensity-scores-real-world-data/</guid>
-  <pubDate>Sun, 16 Aug 2026 18:30:00 GMT</pubDate>
+  <pubDate>Mon, 17 Aug 2026 00:00:00 GMT</pubDate>
   <media:content url="https://dinesh-stat.github.io/blogs/images/propensity-scores-real-world-data.png" medium="image" type="image/png" height="62" width="144"/>
 </item>
 <item>
@@ -59,7 +59,7 @@
  ]]></description>
   <category>Statistics</category>
   <guid>https://dinesh-stat.github.io/posts/understanding-correlation/</guid>
-  <pubDate>Sat, 21 Mar 2026 18:30:00 GMT</pubDate>
+  <pubDate>Sun, 22 Mar 2026 00:00:00 GMT</pubDate>
   <media:content url="https://dinesh-stat.github.io/blogs/images/understanding-correlation.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 <item>
@@ -81,7 +81,7 @@
   <category>Statistics</category>
   <category>Survival analysis</category>
   <guid>https://dinesh-stat.github.io/posts/survival-analysis-censoring/</guid>
-  <pubDate>Sat, 14 Mar 2026 18:30:00 GMT</pubDate>
+  <pubDate>Sun, 15 Mar 2026 00:00:00 GMT</pubDate>
   <media:content url="https://dinesh-stat.github.io/blogs/images/survival-analysis-censoring.jpg" medium="image" type="image/jpeg" height="144" width="144"/>
 </item>
 </channel>
