@@ -50,6 +50,10 @@ def page(entry):
         print(f"[blogs] {slug}: image blogs/{image} not found, using placeholder", file=sys.stderr)
     if entry.get("draft"):
         lines.append("draft: true")
+    if entry.get("aliases"):
+        # Old addresses that should redirect to this post.
+        lines.append("aliases:")
+        lines += [f"  - {yaml_str(a)}" for a in entry["aliases"]]
     lines += [
         "page-layout: full",
         "title-block-banner: false",
