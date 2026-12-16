@@ -1,5 +1,63 @@
 [
   {
+    "slug": "mediation-analysis-real-world-data",
+    "title": "Mediation Analysis in Real-World Data",
+    "date": "2027-02-07",
+    "description": "How much of an effect runs through one pathway? Natural direct and indirect effects on the risk-difference scale with the mediation package and g-computation, why comparing odds ratios misleads, and the assumptions that matter.",
+    "categories": [
+      "Causal inference",
+      "RWE"
+    ],
+    "type": "html",
+    "file": "mediation-analysis-real-world-data.html",
+    "image": "images/mediation-analysis-real-world-data.png",
+    "image_alt": "Causal diagram: practice type affects death within 12 months directly and through biomarker testing, with age and ECOG as confounders."
+  },
+  {
+    "slug": "treatment-switching-oncology-trials",
+    "title": "Treatment Switching in Oncology Trials",
+    "date": "2027-01-31",
+    "description": "When control patients switch to the new drug, the ITT hazard ratio is diluted. Why censoring or excluding switchers fails, and how IPCW and two-stage estimation with recensoring recover the effect, on a simulated trial with a known answer.",
+    "categories": [
+      "Causal inference",
+      "Survival analysis",
+      "HTA"
+    ],
+    "type": "html",
+    "file": "treatment-switching-oncology-trials.html",
+    "image": "images/treatment-switching-oncology-trials.png",
+    "image_alt": "Overall survival curves: experimental arm, control arm with switching, and the unobservable control arm without switching."
+  },
+  {
+    "slug": "multistate-models-real-world-data",
+    "title": "Multistate Models in Real-World Data",
+    "date": "2027-01-24",
+    "description": "Follow patients from first line to progression to death: transition-specific hazard ratios, state occupation probabilities and time in each state with mstate and survival, checked against the exact truth of a simulated trial.",
+    "categories": [
+      "Survival analysis",
+      "RWE"
+    ],
+    "type": "html",
+    "file": "multistate-models-real-world-data.html",
+    "image": "images/multistate-models-real-world-data.png",
+    "image_alt": "Diagram of the illness-death model with three states and three transitions."
+  },
+  {
+    "slug": "maic-matching-adjusted-indirect-comparison",
+    "title": "Matching-Adjusted Indirect Comparison (MAIC)",
+    "date": "2027-01-17",
+    "description": "Compare your patient-level data with a published trial when the two populations differ: method-of-moments weights, effective sample size, bootstrap intervals and what an unanchored comparison assumes. Simulated data with a known truth.",
+    "categories": [
+      "Causal inference",
+      "HTA",
+      "RWE"
+    ],
+    "type": "html",
+    "file": "maic-matching-adjusted-indirect-comparison.html",
+    "image": "images/maic-matching-adjusted-indirect-comparison.png",
+    "image_alt": "Kaplan–Meier curves for Drug A before and after weighting to a trial population, with the published comparator survival at 12 months."
+  },
+  {
     "slug": "target-trial-emulation-clone-censor-weight",
     "title": "Target Trial Emulation with Clone-Censor-Weight",
     "date": "2027-01-10",
