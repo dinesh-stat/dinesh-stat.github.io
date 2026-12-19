@@ -7,11 +7,6 @@
 
 body {
   line-height: 1.65;
-  // Faint square grid behind everything.
-  background-image:
-    linear-gradient($grid-line 1px, transparent 1px),
-    linear-gradient(90deg, $grid-line 1px, transparent 1px);
-  background-size: 48px 48px;
 }
 
 .mono, .chip, .stat, .hero-role, .hero-location, .eyebrow,
@@ -63,6 +58,20 @@ body {
     height: 100%;
     z-index: -1;
     pointer-events: none;
+  }
+
+  // Dot pattern fading in from the top-right corner.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.3;
+    background-image: radial-gradient(circle at center, $hero-dot 1.6px, transparent 2px);
+    background-size: 16px 16px;
+    -webkit-mask-image: linear-gradient(to bottom left, black 5%, transparent 30%);
+    mask-image: linear-gradient(to bottom left, black 5%, transparent 30%);
   }
 
   .hero-name {

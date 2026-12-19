@@ -24,12 +24,12 @@
   --bt-bad: #b91c1c; --bt-bad-bg: #fef2f2; --bt-bad-fg: #7f1d1d;
 }
 html[data-theme="dark"] {
-  --bt-bg: #0a0a0a;
+  --bt-bg: #111111;
   --bt-fg: #f5f5f5;
   --bt-muted: #a1a1aa;
   --bt-border: #27272a;
   --bt-surface: rgba(39, 39, 42, 0.5);
-  --bt-code-bg: #111113;
+  --bt-code-bg: #18181b;
   --bt-kw: #c4b5fd; --bt-fu: #93c5fd; --bt-st: #86efac; --bt-dv: #fcd34d;
   --bt-co: #8b8b94; --bt-ot: #fda4af; --bt-at: #67e8f9;
   --bt-ok: #4ade80; --bt-ok-bg: rgba(34, 197, 94, 0.12); --bt-ok-fg: #bbf7d0;
@@ -64,7 +64,7 @@ body {
   font-weight: 400 !important;
   line-height: 1.65 !important;
 }
-/* Inside the portfolio frame, let the site's own background (and grid) show. */
+/* Inside the portfolio frame, let the site's own background show. */
 html.in-frame, html.in-frame body { background: transparent !important; }
 
 *, *::before, *::after { border-radius: 0 !important; }
