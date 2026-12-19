@@ -3,6 +3,7 @@ title-prefix: ""
 pagetitle: "Dineshkumar M | RWE Data Scientist"
 description: "Dineshkumar M is a Data Scientist in real-world evidence (RWE), statistical programmer and statistician in Chennai, India. Survival analysis, cohort construction and reproducible R workflows."
 page-layout: full
+body-classes: home
 title: "Dineshkumar M"
 title-block-style: none
 title-block-banner: false
@@ -17,7 +18,7 @@ listing:
       - "posts/*/index.qmd"
     sort: "date desc"
     type: grid
-    grid-columns: 2
+    grid-columns: 4
     image-height: 260px
     max-items: 4
     fields: [image, date, title, description, categories]
@@ -29,7 +30,7 @@ listing:
   - id: featured-projects
     contents: "projects/*/index.qmd"
     type: grid
-    grid-columns: 2
+    grid-columns: 4
     image-height: 260px
     max-items: 4
     sort: "date desc"

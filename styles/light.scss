@@ -15,13 +15,17 @@ $footer-fg: #52525b;
 $chip-bg: #f4f4f5;
 $chip-fg: #3f3f46;            // > 9:1 on $chip-bg
 $chip-border: #d4d4d8;
+$stat-bg: #fafafa;
+$btn-soft-bg: #f4f4f5;          // secondary button, card labels
+$hover-bg: #fafafa;
 $hero-dot: #d4d4d8;
 $btn-solid-bg: #0a0a0a;
 $btn-solid-fg: #ffffff;
-$accent-dot: #16a34a;
+$accent-dot: #00ff55;         // brand circle, from the Vercel logo
 
 $font-family-sans-serif: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 $font-family-monospace: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$font-size-root: 16px;
 $headings-font-weight: 600;
 $border-radius: 0;
 $border-radius-sm: 0;

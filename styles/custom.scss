@@ -14,48 +14,183 @@ body {
   font-family: $font-family-monospace;
 }
 
-// Navbar: brand dot before the name, bordered bottom edge.
-.navbar {
-  border-bottom: 1px solid $border-color;
-  .navbar-title::before {
+// ---------- Page frame ----------
+// Same stepped container as the Vercel portfolio: 16px outside each side,
+// a vertical rule on both edges, and full-width horizontal rules.
+:root { --frame-max: 100vw; }
+@media (min-width: 768px)  { :root { --frame-max: 768px; } }
+@media (min-width: 1024px) { :root { --frame-max: 1024px; } }
+@media (min-width: 1280px) { :root { --frame-max: 1280px; } }
+@media (min-width: 1400px) { :root { --frame-max: 1400px; } }
+@media (min-width: 1600px) { :root { --frame-max: 1600px; } }
+@media (min-width: 1800px) { :root { --frame-max: 1800px; } }
+
+// Space from a full-width block's edge to the frame's vertical rule.
+$gutter: max(1rem, calc((100% - var(--frame-max)) / 2 + 1rem));
+
+@mixin frame-rules {
+  &::before {
     content: "";
-    display: inline-block;
-    width: 0.75rem;
-    height: 0.75rem;
-    margin-right: 0.6rem;
+    position: absolute;
+    inset: 0 $gutter;
+    border: solid $border-color;
+    border-width: 0 1px;
+    pointer-events: none;
+  }
+}
+
+@mixin mono-label($size, $tracking) {
+  font-family: $font-family-monospace;
+  font-size: $size;
+  line-height: 1.5;
+  letter-spacing: $tracking;
+  text-transform: uppercase;
+}
+
+// ---------- Navbar ----------
+#quarto-header {
+  position: fixed;
+  padding-top: 16px;                 // thin strip above the bar
+  background: $body-bg;
+  border-bottom: 1px solid $border-color;
+  @include frame-rules;
+  > nav { padding: 0; }
+}
+
+.navbar {
+  padding: 0;
+  background: transparent !important;
+  border-top: 1px solid $border-color;
+
+  .navbar-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    min-height: 64px;
+    padding: 0 $gutter;
+  }
+
+  // Logo cell: the green circle stands in for the name, which stays
+  // readable to screen readers.
+  .navbar-brand-container { order: 0; margin: 0 !important; padding: 0; display: flex; }
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    width: 80px;
+    height: 64px;
+    margin: 0;
+    padding: 0 16px;
+    border-right: 1px solid $border-color;
+  }
+  .navbar-title {
+    display: block;
+    width: 47px;
+    height: 47px;
+    font-size: 0;
     border-radius: 50%;
     background: $accent-dot;
-    vertical-align: 0.05em;
   }
-  .nav-link { font-weight: 500; }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $body-color;
+    &:hover { background: $hover-bg; }
+  }
+  .quarto-navbar-tools { display: flex; align-items: center; margin: 0; padding: 0; }
+  .quarto-color-scheme-toggle { padding: 0 12px !important; color: $body-color; }
+  .navbar-toggler {
+    order: 9;
+    width: 80px;
+    height: 64px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid $border-color;
+    .navbar-toggler-icon { width: 20px; height: 20px; }
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar {
+    .navbar-collapse { display: contents !important; }
+    .navbar-nav { height: 64px; overflow: visible; }
+    .navbar-nav .nav-item { display: flex; }
+    .navbar-nav .nav-link { padding: 0 20px; }
+    // Menu in the middle; CV, profile icons and theme switch on the right.
+    .navbar-nav.me-auto { order: 1; margin: 0 auto !important; }
+    .navbar-nav.ms-auto {
+      order: 2;
+      margin: 0 !important;
+      padding-left: 8px;
+      border-left: 1px solid $border-color;
+      .nav-item { margin: 0; }
+      .nav-link { padding: 0 11px; font-size: 1rem; }
+      .bi { font-size: 1.25rem; line-height: 1; }
+      .menu-text:empty { display: none; }
+    }
+    .quarto-navbar-tools { order: 3; padding-right: 8px; }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar {
+    .quarto-navbar-tools { order: 1; margin-left: auto; margin-right: 8px; }
+    .navbar-collapse { order: 10; flex-basis: 100%; border-top: 1px solid $border-color; }
+    .navbar-nav { margin: 0 !important; }
+    .navbar-nav .nav-link { min-height: 48px; padding: 0 16px; }
+    // CV and icons share one row in the phone menu.
+    .navbar-nav.ms-auto { flex-direction: row; }
+    .navbar-nav.ms-auto .bi { font-size: 1.25rem; line-height: 1; }
+  }
+}
+
+// ---------- Home page ----------
+.home {
+  // The blocks below run edge to edge and use $gutter to reach the frame.
+  #quarto-content {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  main.content {
+    position: relative;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    @include frame-rules;
+  }
+  .quarto-listing {
+    margin: 0;
+    padding: 0 calc(#{$gutter} + 13px);
+    border-top: 1px solid $border-color;
+  }
 }
 
 // ---------- Hero ----------
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 380px;
   gap: 3rem;
   align-items: center;
-  margin: 1.5rem 0 4rem;
+  margin: 0 $gutter;
+  padding: 80px 48px;
   position: relative;
   isolation: isolate;
-  padding: 3.5rem 3rem;
-  border-left: 1px solid $border-color;
-  border-right: 1px solid $border-color;
   overflow: hidden;
 
-  @media (max-width: 860px) {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 2.5rem 1.25rem;
-  }
+  @media (max-width: 1023.98px) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 767.98px) { padding: 56px 16px; }
 
   // Animated graph background (script in _includes/hero-canvas.html).
   .hero-canvas {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    // 2px larger than the hero, so scaled canvas edges are clipped away.
+    inset: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
     z-index: -1;
     pointer-events: none;
   }
@@ -74,90 +209,84 @@ body {
     mask-image: linear-gradient(to bottom left, black 5%, transparent 30%);
   }
 
+  p { margin: 0; }
+
   .hero-name {
-    margin: 0 0 0.75rem;
-    line-height: 1.1;
-    font-size: clamp(2.2rem, 5vw, 3.25rem);
+    margin: 0;
+    font-size: 1.875rem;
+    line-height: 1.25;
     font-weight: 600;
+    letter-spacing: normal;
     text-transform: uppercase;
-    letter-spacing: -0.01em;
+    @media (min-width: 768px)  { font-size: 2.25rem; }
+    @media (min-width: 1024px) { font-size: 3rem; }
   }
+  .hero-role, .hero-location { display: block; color: $text-muted; }
+  .hero-role { font-size: 0.875rem; line-height: 20px; }
+  .hero-location { font-size: 0.75rem; line-height: 16px; }
 
-  .hero-role, .hero-location {
-    display: block;
+  // Summary paragraph.
+  .hero-text > p:not(:has(> span)) {
+    max-width: 36rem;
+    margin-top: 20px;
+    font-size: 1rem;
+    line-height: 26px;
     color: $text-muted;
-    font-size: 0.9rem;
   }
-  .hero-location { margin: 0.25rem 0 1.25rem; }
 
-  p { color: $body-color; max-width: 40rem; }
-
-  .hero-photo img {
-    display: block;
-    width: 100%;
-    max-width: 360px;
-    height: auto;
-    margin-left: auto;
+  .hero-photo {
+    height: 400px;
     border: 1px solid $border-color;
-    @media (max-width: 860px) { margin: 0 auto; }
+    overflow: hidden;
+    p { height: 100%; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 1023.98px) { max-width: 380px; }
+    @media (max-width: 767.98px) { height: 288px; }
   }
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1.25rem 0;
-}
+.chips { margin-top: 20px; }
+.chips p { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
-  display: inline-block;
-  padding: 0.3rem 0.6rem;
-  font-size: 0.75rem;              // 12px
-  line-height: 1.3;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 4px 10px;
+  @include mono-label(10px, 1px);
   color: $chip-fg;
   background: $chip-bg;
   border: 1px solid $chip-border;
 }
 
-.stats {
-  display: flex;
-  gap: 0.75rem;
-  margin: 1.25rem 0 1.5rem;
-}
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 5.5rem;
-  padding: 0.6rem 0.9rem;
+  padding: 8px 16px;
   border: 1px solid $chip-border;
-  background: $chip-bg;
-  .stat-value { font-weight: 600; font-size: 1rem; color: $body-color; }
-  .stat-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: $text-muted;
-  }
+  background: $stat-bg;
+  p { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .stat-value { font-size: 0.875rem; line-height: 20px; font-weight: 600; color: $body-color; }
+  .stat-label { @include mono-label(9px, 1.5px); color: $text-muted; }
 }
 
 .hero-actions, .project-links {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
   a {
-    display: inline-block;
-    padding: 0.55rem 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    font-size: 0.875rem;
     font-weight: 500;
-    font-size: 0.9rem;
     text-decoration: none;
-    border: 1px solid $chip-border;
   }
-  .btn-solid { background: $btn-solid-bg; color: $btn-solid-fg; border-color: $btn-solid-bg; }
-  .btn-outline { color: $body-color; background: $chip-bg; }
-  a:hover, a:focus-visible { opacity: 0.85; text-decoration: underline; }
+  p { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-solid { background: $btn-solid-bg; color: $btn-solid-fg; }
+  .btn-outline { background: $btn-soft-bg; color: $body-color; }
+  a:hover, a:focus-visible { opacity: 0.85; }
+}
+.hero-actions { margin-top: 24px; }
+.project-links { margin: 0.5rem 0 1.5rem; }
+
+@media (max-width: 639.98px) {
+  .hero-actions p { flex-direction: column; }
+  .hero-actions a { justify-content: center; }
 }
 
 // ---------- Section heading ----------
@@ -165,45 +294,124 @@ body {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: end;
+  column-gap: 16px;
+  padding: 16px calc(#{$gutter} + 17px) 24px;
   border-top: 1px solid $border-color;
-  padding-top: 2rem;
-  margin-bottom: 1.5rem;
 
   .eyebrow {
-    grid-column: 1 / -1;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    grid-column: 1;
+    margin-bottom: 8px;
+    @include mono-label(10px, 2.5px);
     color: $text-muted;
   }
-  .section-title { margin: 0.25rem 0 0; border: 0; font-size: 1.75rem; }
+  .section-title {
+    grid-column: 1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    @media (min-width: 768px) { font-size: 1.875rem; }
+  }
   .section-more {
-    font-family: $font-family-monospace;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 8px 20px;
+    @include mono-label(0.75rem, 1.5px);
+    line-height: 16px;
+    color: $text-muted;
+    text-decoration: none;
+    border: 1px solid $border-color;
+    &:hover { color: $body-color; background: $hover-bg; }
+    @media (max-width: 575.98px) { padding: 8px 12px; letter-spacing: 0.5px; }
   }
 }
 
-// ---------- Post cards (grid listings) ----------
+// ---------- Post and project cards (grid listings) ----------
+.quarto-listing-container-grid .list.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  @media (min-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.home .quarto-listing-container-grid .list.grid {
+  @media (min-width: 1280px) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.quarto-grid-link { text-decoration: none; }
 .quarto-grid-item.card {
-  background: transparent;
-  border: 1px solid $border-color;
+  background: $body-bg;
+  border: solid $border-color;
+  border-width: 0 1px;
   transition: none;
+  &:hover { background: $hover-bg; }
+
   .card-img-top {
     margin: 0;
-    border-bottom: 1px solid $border-color;
-    img { width: 100%; object-fit: cover; object-position: center; }
+    padding: 0;
+    img {
+      display: block;
+      width: 100%;
+      height: auto !important;       // replaces the listing's inline height
+      aspect-ratio: 1;
+      object-fit: cover;
+      filter: grayscale(1) contrast(2);
+    }
   }
-  .card-title { font-weight: 600; }
-  .listing-date, .card-other-values {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+  }
+  .card-attribution { order: 0; display: block; margin: 16px 0; text-align: left !important; }
+  .listing-title { order: 1; margin: 0 0 12px; font-size: 1.25rem; line-height: 28px; font-weight: 600; }
+  .listing-description {
+    order: 2;
+    color: $text-muted;
+    font-size: 1rem;
+    line-height: 24px;
+    p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+      margin: 0;
+    }
+  }
+  .listing-categories { order: 3; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; padding: 0; }
+  .listing-category {
+    margin: 0;
+    padding: 2px 8px;
+    @include mono-label(9px, 1px);
+    color: $text-muted;
+    background: $btn-soft-bg;
+    border: 1px solid $chip-border;
+  }
+  .listing-date {
+    @include mono-label(0.75rem, 0.6px);
+    line-height: 12px;
     color: $text-muted;
   }
-  .card-text, .listing-description { color: $text-muted; }
-  &:hover { border-color: $chip-border; }
+  // "Read more" line at the foot of each card.
+  .card-body::after {
+    content: "Read more  →";
+    order: 4;
+    margin-top: auto;
+    padding-top: 12px;
+    text-align: right;
+    font-size: 0.875rem;
+    color: $text-muted;
+  }
+}
+
+// A single card spans the row: image on the left, text on the right.
+@media (min-width: 768px) {
+  .home .list.grid > .g-col-1:only-child {
+    grid-column: 1 / -1;
+    .card { flex-direction: row; }
+    .card-img-top { flex: 0 0 calc((100% - 12px) / 2); }
+    .card-img-top img { height: 100% !important; aspect-ratio: 16 / 9; }
+  }
 }
 
 // Experience / education timeline (used once entries are added to index.qmd).
@@ -239,13 +447,44 @@ body {
   }
 }
 
-// Footer: "Feel free to connect" row.
+// ---------- Footer ----------
+.footer { position: relative; background: $body-bg; border-top: 1px solid $border-color; @include frame-rules; }
 .nav-footer {
-  border-top: 1px solid $border-color;
-  font-family: $font-family-monospace;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 32px;
+  border: 0;
+  p { margin: 0; }
+  .nav-footer-left, .nav-footer-center, .nav-footer-right {
+    flex: none;
+    min-height: 0;
+    padding: 0;
+    text-align: center;
+    color: $text-muted;
+  }
+  .nav-footer-left p { @include mono-label(0.75rem, 2px); line-height: 16px; }
+  .nav-footer-right p { @include mono-label(10px, 2px); }
+  .footer-items {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    .nav-item { padding: 0; }
+    .nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+      @include mono-label(10px, 1px);
+      color: $text-muted;
+      &:hover { color: $body-color; }
+      p { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      .bi { font-size: 20px; line-height: 1; letter-spacing: 0; }
+    }
+  }
 }
 
 // Blog post pages built from blogs/blogs.json.
@@ -263,6 +502,10 @@ body {
   background: transparent;  // posts are themed to match (blogs/theme/)
 }
 
-.project-links { margin: 0.5rem 0 1.5rem; }
-// Project/post card images: show whole plots, not cropped.
-.quarto-grid-item.card .card-img-top img[src$="km-curves.png"] { object-fit: contain; background: #ffffff; }
+// Plots (.png): whole and in greyscale, without the strong contrast that
+// would wipe out their thin lines. Illustrations (.jpg) keep it.
+.quarto-grid-item.card .card-img-top img[src$=".png"] {
+  object-fit: contain;
+  background: #ffffff;
+  filter: grayscale(1);
+}

@@ -32,9 +32,7 @@ website:
   open-graph: true
   twitter-card:
     card-style: summary_large_image
-  search:
-    location: navbar
-    type: overlay
+  search: false
   page-navigation: false
   navbar:
     title: "Dineshkumar M"
@@ -59,13 +57,13 @@ website:
   page-footer:
     left: "Feel free to connect"
     center:
-      - text: Mail
+      - text: '<i class="bi bi-envelope" aria-hidden="true"></i> Mail'
         href: "mailto:dineshkumarm740@gmail.com"
-      - text: LinkedIn
+      - text: '<i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn'
         href: https://www.linkedin.com/in/m-dineshkumar/
-      - text: GitHub
+      - text: '<i class="bi bi-github" aria-hidden="true"></i> GitHub'
         href: https://github.com/dinesh-stat
-      - text: RPubs
+      - text: '<i class="bi bi-r-circle-fill" aria-hidden="true"></i> RPubs'
         href: https://rpubs.com/dinesh_km
     right: "© 2026 Dineshkumar M"
 
