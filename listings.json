@@ -1,19 +1,21 @@
 [
   {
-    "listing": "/blog.html",
-    "items": [
-      "/posts/propensity-scores-real-world-data/index.html",
-      "/posts/understanding-correlation/index.html",
-      "/posts/survival-analysis-censoring/index.html"
-    ]
-  },
-  {
     "listing": "/index.html",
     "items": [
+      "/posts/immortal-time-bias-real-world-data/index.html",
       "/posts/propensity-scores-real-world-data/index.html",
       "/posts/understanding-correlation/index.html",
       "/posts/survival-analysis-censoring/index.html",
       "/projects/miclin/index.html"
+    ]
+  },
+  {
+    "listing": "/blog.html",
+    "items": [
+      "/posts/immortal-time-bias-real-world-data/index.html",
+      "/posts/propensity-scores-real-world-data/index.html",
+      "/posts/understanding-correlation/index.html",
+      "/posts/survival-analysis-censoring/index.html"
     ]
   },
   {
