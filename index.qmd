@@ -76,7 +76,7 @@ and data-driven decision making.
 :::
 
 ::: {.hero-actions}
-[CV](https://drive.google.com/file/d/1lYaALY23GEBwzW-Rbu51kv8i8nGW_mkK/view?usp=sharing){.btn-solid}
+[CV](https://drive.google.com/file/d/1T0uc8yfs3a3oVWkaaK9ITrOvF4jHIsP5/view?usp=sharing){.btn-solid}
 [LinkedIn](https://www.linkedin.com/in/m-dineshkumar/){.btn-outline}
 :::
 :::
